@@ -576,7 +576,7 @@ details.data .evalt{padding:0 14px 12px}
 
   <!-- MACROS -->
   <section class="view" id="macros" role="tabpanel" aria-labelledby="tab-macros" hidden>
-    <div class="sec-head"><h2>Macro library <span>23 on-policy replies</span></h2><p>Each macro sets tags, priority, and status and carries an internal note for the agent. Highlighted fields are filled in per ticket. Exports to CSV for most helpdesks.</p></div>
+    <div class="sec-head"><h2>Macro library <span>24 on-policy replies</span></h2><p>Each macro sets tags, priority, and status and carries an internal note for the agent. Highlighted fields are filled in per ticket. Exports to CSV for most helpdesks.</p></div>
     <div class="mac-top">
       <input id="mac-q" placeholder="Search macros (refund, 2FA, Slack…)" aria-label="Search macros">
       <select id="mac-cat" aria-label="Filter by category"><option value="">All categories</option></select>
@@ -747,8 +747,26 @@ const aiReady = (async () => {
 })();
 /* ---------- Local AI: Ollama on the viewer's own computer (optional) ---------- */
 const OLLAMA = "http://localhost:11434";
+/* The page looks for Ollama only when it is itself opened from this computer, or after the visitor opts in
+   with  …/#local  (and out with  …/#local=off ). Other visitors' browsers are never asked to reach localhost. */
+const LOCAL_LS = "pharos-local-ai";
+let localJustSet = "";
+const localWanted = (() => {
+  let on = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  const m = location.hash.match(/^#local(=off)?$/);
+  try {
+    if (m){
+      if (m[1]) localStorage.removeItem(LOCAL_LS); else localStorage.setItem(LOCAL_LS, "1");
+      localJustSet = m[1] ? "off" : "on";
+      history.replaceState(null, "", location.pathname + location.search + "#chat");
+    }
+    on = on || localStorage.getItem(LOCAL_LS) === "1";
+  } catch {}
+  return m ? !m[1] : on;
+})();
 let localModel = null;
 const localReady = (async () => {
+  if (!localWanted) return false;
   try {
     const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 1500);
     const res = await fetch(OLLAMA + "/api/tags", {signal: ctl.signal}); clearTimeout(tm);
@@ -1006,20 +1024,33 @@ function renderTrace(q, hits, decision){
       : `<p class="note">No help-center section shares any words with this question.</p>`}
     <p class="note">The bot answers only when the best match clears a relevance bar (${TH.min_score}+ with half the words matched, or ${TH.strong}+ when every word matched). Below that, it hands off rather than guess.</p>`;
 }
-function handoffMsg(reason){
+function handoffMsg(reason, q){
   const txt = reason==="person" ? "Sure. I've passed this conversation to our support team, and they'll reply by email."
     : "I'm not certain about that one, so I've passed your question to our support team rather than guess.";
-  addMsg("bot handoff", `<span class="from">Handed off · ticket created</span>${txt} They answer within 1 business day (4 business hours on the Business plan).`);
+  // The handoff is real: the question becomes a request in the agent desk's Live requests.
+  let id;
+  Desk.update(m => {
+    id = Desk.nextKey(m);
+    const now = new Date().toISOString(), p = m.profile || {};
+    const customer = {name: p.name || "Chat visitor", anonymous: !p.name, email: p.email || "", business: "", plan: p.plan || ""};
+    m.requests.push({id, created_at: now, channel: "chat", request_type: "Chat", customer, subject: q.slice(0, 140), body: q});
+    m.state[id] = {status:"open", assignee:null, first_response_at:null, thread:[
+      {who:"system", text: reason==="person" ? `The customer asked for a person in the help chat; it became request ${id}` : `The help chat couldn't answer from the docs; it became request ${id}`, at: now},
+      {who:"customer", name: customer.name, text: q, at: now}]};
+  });
+  const el = addMsg("bot handoff", `<span class="from">Handed off · ${esc(id)} created</span>${txt} They answer within 1 business day (4 business hours on the Business plan). <button type="button" class="linkbtn" data-open-req>See ${esc(id)} on the agent desk</button>`);
+  el.querySelector("[data-open-req]").addEventListener("click", () => { curSet = "live"; document.querySelectorAll("#set-seg button").forEach(x => x.setAttribute("aria-pressed", x.dataset.set === "live")); curId = id; showTab("triage"); renderQueue(); renderDetail(); });
+  if (curSet === "live") renderQueue();
 }
 async function ask(q){
   q = q.trim(); if (!q || busy) return;
   addMsg("user", esc(q)); $("#q").value = "";
-  if (HUMAN.test(q)){ renderTrace(q, [], {ok:false, why:"The customer asked for a person, so the bot steps aside immediately."}); handoffMsg("person"); return; }
+  if (HUMAN.test(q)){ renderTrace(q, [], {ok:false, why:"The customer asked for a person, so the bot steps aside immediately."}); handoffMsg("person", q); return; }
   // Follow-ups like "what about annual?" borrow the previous question's words.
   const followUp = lastQ && FOLLOW.test(q) && tokenize(q).length <= 3;
   const hits = search(followUp ? `${lastQ} ${q}` : q, 3); if (!followUp) lastQ = q;
   const ok = hits.length && confident(hits[0].score, hits[0].coverage);
-  if (!ok){ renderTrace(q, hits, {ok:false, why: hits.length ? "The best match is too weak to trust, so this goes to the support team." : "Nothing in the help center covers this."}); handoffMsg("docs"); return; }
+  if (!ok){ renderTrace(q, hits, {ok:false, why: hits.length ? "The best match is too weak to trust, so this goes to the support team." : "Nothing in the help center covers this."}); handoffMsg("docs", q); return; }
   const top = hits[0].c, src = `<span class="src">Source: <a href="${esc(top.url)}" target="_blank" rel="noopener">${esc(top.title)}</a></span>`;
   const useLocal = chatMode === "local" && localModel, useClaude = chatMode === "ai" && sample, useCloud = chatMode === "cloud" && cloudOn;
   if (useLocal || useClaude || useCloud){
@@ -1034,7 +1065,7 @@ async function ask(q){
       const text = useLocal ? await ollamaChat(D.prompts.chat, userMsg, {onText: show})
         : useCloud ? await cloudCall("chat", userMsg)
         : (await sample(`${D.prompts.chat}\n\n${userMsg}`, {modelTier:"quick", cache:false, onText:({text}) => show(text)})).text;
-      if (text.trim().toUpperCase().startsWith("HANDOFF")){ el.remove(); renderTrace(q, hits, {ok:false, why:`${who} found no answer in these sections, so it handed off.`}); handoffMsg("docs"); }
+      if (text.trim().toUpperCase().startsWith("HANDOFF")){ el.remove(); renderTrace(q, hits, {ok:false, why:`${who} found no answer in these sections, so it handed off.`}); handoffMsg("docs", q); }
       else { el.querySelector(".body").innerHTML = md(text.replace(/\n?Source:.*$/i,"")); el.insertAdjacentHTML("beforeend", src); }
     } catch(e){ el.querySelector(".body").textContent = aiError(e); }
     busy = false; return;
@@ -1059,7 +1090,8 @@ function chooseMacro(cat, t, churn){
   if (cat==="account_access") return has("2fa","code","phone","two-factor","authenticator") ? "M12" : "M11";
   if (cat==="seats") return t.includes("owner") ? "M14" : "M13";
   if (cat==="data_privacy") return t.includes("export") && !t.includes("delet") ? "M16" : "M15";
-  return {billing:"M22",integrations:"M06",notifications:"M07",bug:"M10",outage:"M17",security:"M18",feature_request:"M19",presales:"M20",feedback:"M21",spam:"M23"}[cat] || "M09";
+  if (cat==="security") return (securityOverride(t) || (TX.compromised || []).some(w => t.includes(w))) ? "M24" : "M18";
+  return {billing:"M22",integrations:"M06",notifications:"M07",bug:"M10",outage:"M17",feature_request:"M19",presales:"M20",feedback:"M21",spam:"M23"}[cat] || "M09";
 }
 function fill(body, vals){
   const missing = [];
@@ -1085,7 +1117,7 @@ function rulesTriage(ticket){
   if (!["spam","feedback","feature_request"].includes(category) && TX.urgency.some(w=>t.includes(w))) priority = bump(priority,"high");
   if (churn && sentiment==="negative") priority = bump(priority,"high");
   const macro_id = chooseMacro(category, t, churn), m = MACROS[macro_id];
-  const [draft, missing] = fill(m.body, {customer_first_name: (ticket.customer.name||"there").split(" ")[0], agent_name: D.agent});
+  const [draft, missing] = fill(m.body, {customer_first_name: ticket.customer.anonymous ? "there" : (ticket.customer.name||"there").split(" ")[0], agent_name: D.agent});
   return { ticket_id: ticket.id, engine:"rules", category, priority, sentiment, churn_risk: churn,
     tags: [...new Set([...m.actions.tags, ...(churn?["churn_risk"]:[])])], macro_id, macro_title: m.title,
     summary: ticket.subject, draft_reply: draft, unfilled_placeholders: missing,
@@ -1487,7 +1519,8 @@ else { curId = D.sets.sample.tickets.map(t=>({t,r:resultFor(t.id)})).sort((a,b)=
 if (inbox.key && CLOUD){ pollInbox(); inboxTimer = setInterval(pollInbox, 5000); addEventListener("visibilitychange", pollInbox); }
 if (inboxJustSet){ pickSet("live"); toast(inboxJustSet === "on" ? "Real inbox connected. Emails from approved senders will arrive here." : "Real inbox disconnected."); }
 aiReady.then(ok => { if (ok) renderDetail(); });
-localReady.then(ok => { if (ok){ renderDetail(); if (curSet==="own") renderQueue(); } });
+localReady.then(ok => { if (ok){ renderDetail(); if (curSet==="own") renderQueue(); }
+  if (localJustSet) toast(localJustSet === "off" ? "Local AI turned off for this browser." : ok ? "Local AI connected." : "Local AI is on, but Ollama didn't answer. Is it running?"); });
 cloudReady.then(ok => { if (ok){ renderDetail(); if (curSet==="own") renderQueue(); } });
 
 /* ---------- macros ---------- */

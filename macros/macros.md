@@ -1,6 +1,6 @@
 # Pharos macro library
 
-23 macros. Placeholders look like `{{customer_first_name}}`.
+24 macros. Placeholders look like `{{customer_first_name}}`.
 
 ## M01 · Refund: duplicate or incorrect charge
 
@@ -479,4 +479,28 @@ Pharos Support
 
 ```
 (no reply sent)
+```
+
+## M24 · Security: suspicious login or account activity
+
+**Category:** security  ·  **Tags:** security, suspicious_activity  ·  **Sets priority:** urgent  ·  **Sets status:** open
+
+> Internal note: Escalate to the security team immediately. Review Recent activity with the customer. Do not confirm whether the account was accessed until security has checked.
+
+```
+Hi {{customer_first_name}},
+
+Thank you for contacting Pharos. I've escalated this to our security team, and they'll review the activity on your account as a priority.
+
+Please do these three things now:
+
+1. Reset your password.
+2. Go to Profile > Security and click Sign out everywhere.
+3. Turn on two-factor authentication on the same page.
+
+We'll never ask for your password. A member of our security team will follow up with what they find.
+
+Best,
+{{agent_name}}
+Pharos Support
 ```

@@ -182,5 +182,13 @@
     "actions": {"tags": ["spam"], "priority": "low", "status": "closed"},
     "internal_note": "No customer reply. Close and mark as spam.",
     "body": ""
+  },
+  {
+    "id": "M24",
+    "title": "Security: suspicious login or account activity",
+    "category": "security",
+    "actions": {"tags": ["security", "suspicious_activity"], "priority": "urgent", "status": "open"},
+    "internal_note": "Escalate to the security team immediately. Review Recent activity with the customer. Do not confirm whether the account was accessed until security has checked.",
+    "body": "Hi {{customer_first_name}},\n\nThank you for contacting Pharos. I've escalated this to our security team, and they'll review the activity on your account as a priority.\n\nPlease do these three things now:\n\n1. Reset your password.\n2. Go to Profile > Security and click Sign out everywhere.\n3. Turn on two-factor authentication on the same page.\n\nWe'll never ask for your password. A member of our security team will follow up with what they find.\n\nBest,\n{{agent_name}}\nPharos Support"
   }
 ]

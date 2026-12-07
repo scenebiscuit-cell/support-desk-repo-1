@@ -6,6 +6,8 @@ import json
 import re
 from pathlib import Path
 
+from . import taxonomy as tx
+
 PLACEHOLDER = re.compile(r"\{\{(\w+)\}\}")
 
 
@@ -39,6 +41,10 @@ def choose_macro(category: str, text: str, churn_risk: bool) -> str:
         return "M14" if "owner" in t else "M13"
     if category == "data_privacy":
         return "M16" if "export" in t and "delet" not in t else "M15"
+    if category == "security":
+        # An account that may be compromised needs different advice from a vulnerability report.
+        compromised = any(re.search(p, t) for p in tx.SECURITY_OVERRIDE) or any(w in t for w in tx.COMPROMISED_WORDS)
+        return "M24" if compromised else "M18"
     return {
         "billing": "M22", "integrations": "M06", "notifications": "M07", "bug": "M10",
         "outage": "M17", "security": "M18", "feature_request": "M19", "presales": "M20",

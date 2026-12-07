@@ -3,7 +3,7 @@
 A portfolio demo by Nick Lax (nlaxatx@gmail.com) for AI support-ops freelancing. Pharos is a **fictional project-management app for small teams**. Never reintroduce the old booking/reminders company.
 
 ## What's here
-- `docs/` 12 help articles · `macros/macros.json` 23 macros · `data/` sample (20) and unseen (36) tickets with hand labels
+- `docs/` 12 help articles · `macros/macros.json` 24 macros · `data/` sample (20) and unseen (36) tickets with hand labels
 - `support_ops/` Python engine: BM25 search (`kb.py`), rules triage + LLM prompt (`triage_engine.py`), taxonomy, macros
 - `chat.py`, `triage.py`, `export_macros.py` — CLI tools (Python stdlib only, no pip installs)
 - `demo/template.html` → **generated** `demo/index.html` and `index.html` (site home): agent demo (help chat, agent desk with triage, macros)

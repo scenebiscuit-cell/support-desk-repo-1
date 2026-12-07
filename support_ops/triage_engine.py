@@ -108,7 +108,8 @@ Rules:
 - Follow the refund policy exactly. Never promise a refund the policy does not allow.
 - Write the reply as the agent will send it after taking the actions the chosen macro describes.
 - Never ask the customer for their password.
-- Security reports: thank the reporter, say it has been escalated, point them to security@pharos.example, and do not confirm or discuss details.
+- Vulnerability reports: thank the reporter, say it has been escalated, point them to security@pharos.example, and do not confirm or discuss details.
+- Suspicious logins or a possibly compromised account: say it has been escalated, tell them to reset their password, sign out everywhere, and turn on 2FA, and do not confirm or discuss details.
 - Spam or vendor pitches: draft_reply must be an empty string.
 - Answer every question the customer asked. If something is not supported, say so plainly and offer the closest workaround from the docs.
 - Plain language, short paragraphs, numbered steps when there are steps. Under 180 words. Sign off as "{agent_name}" then "Pharos Support" on the next line.

@@ -24,10 +24,10 @@ Engine: **rules**  ·  Tickets: **36**  ·  Time: 0.0s
 
 | Ticket | Priority | Category | Macro | Human? | Subject |
 |---|---|---|---|---|---|
-| H-12 | urgent | security | M18 | yes | Login I don't recognize |
+| H-12 | urgent | security | M24 | yes | Login I don't recognize |
 | H-23 | urgent | outage | M17 | yes | Is Pharos down? |
 | H-24 | urgent | security | M18 | yes | Possible XSS in task comments |
-| H-35 | urgent | security | M18 | yes | Weird login from another country |
+| H-35 | urgent | security | M24 | yes | Weird login from another country |
 | H-01 | high | billing | M22 | yes | Everything is read-only |
 | H-02 | high | integrations | M06 | yes | offline on the phone app |
 | H-04 | high | account_access | M11 | no | too many attempts |
@@ -66,7 +66,7 @@ Engine: **rules**  ·  Tickets: **36**  ·  Time: 0.0s
 ### H-12 · Login I don't recognize
 
 *Beth Sorensen, Sorensen Counseling Group (Business)*  
-**urgent** · security · neutral · macro M18 · tags: security, vulnerability_report
+**urgent** · security · neutral · macro M24 · tags: security, suspicious_activity
 
 > Under recent activity I see a login from another country at 2am yesterday. That wasn't me or anyone on my team. What should I do?
 
@@ -75,11 +75,15 @@ Engine: **rules**  ·  Tickets: **36**  ·  Time: 0.0s
 ```
 Hi Beth,
 
-Thank you for contacting Pharos, and for reporting this responsibly and keeping it private. I've escalated it to our security team, and they'll review it as a priority.
+Thank you for contacting Pharos. I've escalated this to our security team, and they'll review the activity on your account as a priority.
 
-Please send the reproduction steps to security@pharos.example rather than replying here, and our security team will follow up with you directly. We'd appreciate you holding off on any public disclosure while we investigate and fix it.
+Please do these three things now:
 
-Thanks again for helping keep our customers safe.
+1. Reset your password.
+2. Go to Profile > Security and click Sign out everywhere.
+3. Turn on two-factor authentication on the same page.
+
+We'll never ask for your password. A member of our security team will follow up with what they find.
 
 Best,
 Alex
@@ -133,7 +137,7 @@ Pharos Support
 ### H-35 · Weird login from another country
 
 *Omar Haddad, Haddad Tech (Business)*  
-**urgent** · security · neutral · macro M18 · tags: security, vulnerability_report
+**urgent** · security · neutral · macro M24 · tags: security, suspicious_activity
 
 > I got an alert that someone logged into my account from a country I've never been to. I didn't do this. What should I do?
 
@@ -142,11 +146,15 @@ Pharos Support
 ```
 Hi Omar,
 
-Thank you for contacting Pharos, and for reporting this responsibly and keeping it private. I've escalated it to our security team, and they'll review it as a priority.
+Thank you for contacting Pharos. I've escalated this to our security team, and they'll review the activity on your account as a priority.
 
-Please send the reproduction steps to security@pharos.example rather than replying here, and our security team will follow up with you directly. We'd appreciate you holding off on any public disclosure while we investigate and fix it.
+Please do these three things now:
 
-Thanks again for helping keep our customers safe.
+1. Reset your password.
+2. Go to Profile > Security and click Sign out everywhere.
+3. Turn on two-factor authentication on the same page.
+
+We'll never ask for your password. A member of our security team will follow up with what they find.
 
 Best,
 Alex

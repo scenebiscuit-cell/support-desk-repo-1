@@ -649,12 +649,19 @@ FORM: One single-column help conversation in the same visual system as the agent
       if (p) { $("#rf-name").value ||= p.name || ""; $("#rf-email").value ||= p.email || ""; if (p.plan) $("#rf-plan").value = p.plan; }
       if (pendingSubject) { $("#rf-subj").value = pendingSubject.slice(0, 140); pendingSubject = ""; suggest(); }
     }
+    const SEC_RX = (D.security_override || []).map(p => new RegExp(p));
     let sugTimer = 0;
     function suggest() {
       clearTimeout(sugTimer);
       sugTimer = setTimeout(() => {
         const q = `${$("#rf-subj").value} ${$("#rf-body").value}`.trim();
         const box = $("#rf-sugs");
+        // A login the customer doesn't recognize is for a person, not an article: say so and keep the form open.
+        if (SEC_RX.some(rx => rx.test(q.toLowerCase()))) {
+          box.hidden = false;
+          box.innerHTML = `<h3>Please send this request</h3><p>This sounds like a security concern, so a person on our team will review it as a priority. While you wait: reset your password, click <b>Sign out everywhere</b> under Profile &gt; Security, and turn on two-factor authentication.</p>`;
+          return;
+        }
         const hits = q.length < 8 ? [] : search(q, 3).filter(h => confident(h.score, h.coverage) || h.score >= TH.min_score * 1.4);
         if (!hits.length) { box.hidden = true; return; }
         box.hidden = false;

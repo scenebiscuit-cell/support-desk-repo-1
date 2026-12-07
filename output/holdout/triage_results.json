@@ -418,12 +418,12 @@
       "churn_risk": false,
       "tags": [
         "security",
-        "vulnerability_report"
+        "suspicious_activity"
       ],
-      "macro_id": "M18",
-      "macro_title": "Security: vulnerability report acknowledgment",
+      "macro_id": "M24",
+      "macro_title": "Security: suspicious login or account activity",
       "summary": "Login I don't recognize",
-      "draft_reply": "Hi Beth,\n\nThank you for contacting Pharos, and for reporting this responsibly and keeping it private. I've escalated it to our security team, and they'll review it as a priority.\n\nPlease send the reproduction steps to security@pharos.example rather than replying here, and our security team will follow up with you directly. We'd appreciate you holding off on any public disclosure while we investigate and fix it.\n\nThanks again for helping keep our customers safe.\n\nBest,\nAlex\nPharos Support",
+      "draft_reply": "Hi Beth,\n\nThank you for contacting Pharos. I've escalated this to our security team, and they'll review the activity on your account as a priority.\n\nPlease do these three things now:\n\n1. Reset your password.\n2. Go to Profile > Security and click Sign out everywhere.\n3. Turn on two-factor authentication on the same page.\n\nWe'll never ask for your password. A member of our security team will follow up with what they find.\n\nBest,\nAlex\nPharos Support",
       "unfilled_placeholders": [],
       "needs_human": true,
       "cited_articles": [
@@ -964,12 +964,12 @@
       "churn_risk": false,
       "tags": [
         "security",
-        "vulnerability_report"
+        "suspicious_activity"
       ],
-      "macro_id": "M18",
-      "macro_title": "Security: vulnerability report acknowledgment",
+      "macro_id": "M24",
+      "macro_title": "Security: suspicious login or account activity",
       "summary": "Weird login from another country",
-      "draft_reply": "Hi Omar,\n\nThank you for contacting Pharos, and for reporting this responsibly and keeping it private. I've escalated it to our security team, and they'll review it as a priority.\n\nPlease send the reproduction steps to security@pharos.example rather than replying here, and our security team will follow up with you directly. We'd appreciate you holding off on any public disclosure while we investigate and fix it.\n\nThanks again for helping keep our customers safe.\n\nBest,\nAlex\nPharos Support",
+      "draft_reply": "Hi Omar,\n\nThank you for contacting Pharos. I've escalated this to our security team, and they'll review the activity on your account as a priority.\n\nPlease do these three things now:\n\n1. Reset your password.\n2. Go to Profile > Security and click Sign out everywhere.\n3. Turn on two-factor authentication on the same page.\n\nWe'll never ask for your password. A member of our security team will follow up with what they find.\n\nBest,\nAlex\nPharos Support",
       "unfilled_placeholders": [],
       "needs_human": true,
       "cited_articles": [

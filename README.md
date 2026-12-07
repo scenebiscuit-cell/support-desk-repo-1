@@ -22,7 +22,7 @@ Pharos is a fictional project-management app for small teams. I built its suppor
 | **Customer help portal** | Customers ask the Keeper first; if it can't help, they raise a request, see suggested articles while they type, and follow replies under **My requests** | Warns visitors not to share passwords or payment details |
 | **Agent desk** | Requests from the portal and email land in a live queue. Each opens like a Jira issue: conversation, reply pre-drafted from the right macro, internal notes, status, assignee, an SLA clock, and help articles to share | Refunds, outages, and security reports are always flagged for a person; drafts are never auto-sent |
 | **Ticket triage** | Tags each ticket with category, priority, sentiment, and churn risk and picks the best macro, with rules or AI | Every result is scored against hand labels |
-| **Macro library** | 23 on-policy replies with tags, status actions, and internal notes; exports to CSV for any helpdesk | One consistent policy answer, whoever is on shift |
+| **Macro library** | 24 on-policy replies with tags, status actions, and internal notes; exports to CSV for any helpdesk | One consistent policy answer, whoever is on shift |
 
 ![Help chat with its search trace](screenshots/help-chat.png)
 
@@ -160,7 +160,7 @@ See **Results** above for the current numbers. To score an AI backend on the uns
 - **Help chat** shows which doc sections matched, how strongly, and why the bot answered or handed off.
 - **Agent desk** has four queues: **Live requests** (from the help portal and simulated email), the 20 **sample** and 36 **unseen** test tickets, and **Try your own** for any pasted ticket. Every ticket opens as an issue view with the conversation, reply and internal-note tabs, status, assignee, SLA, and knowledge-base suggestions.
 - **Macro library** is searchable and copyable.
-- **AI mode**: on the live site, "AI answer" and "Draft with AI" use the Cloudflare Worker. With Ollama running locally, local-AI buttons appear too. Without either, the page runs on the offline engine, so it always works.
+- **AI mode**: on the live site, "AI answer" and "Draft with AI" use the Cloudflare Worker. With Ollama running locally and local AI switched on (see below), local-AI buttons appear too. Without either, the page runs on the offline engine, so it always works.
 
 To show AI-written drafts in the queue, run triage with a model, then rebuild:
 
@@ -203,7 +203,7 @@ An email usually shows up within about 30 seconds, which is how long Cloudflare'
 
 ## Live local AI on the demo page
 
-When you open the demo page on a computer running Ollama, a **Local AI** toggle appears in the chat, and a **Draft with local AI** button appears on each ticket. Everything runs on that computer's GPU. Visitors without Ollama see the normal page.
+On a computer running Ollama, the demo page can show a **Local AI** toggle in the chat and a **Draft with local AI** button on each ticket. Everything runs on that computer's GPU. The page looks for Ollama only when you open it from your own computer (`localhost` or a file), or after you switch it on once by adding `#local` to the address. Other visitors' browsers are never asked to reach their local network. `#local=off` switches it off again.
 
 One-time setup on Windows so Ollama accepts requests from the page:
 
@@ -212,7 +212,7 @@ One-time setup on Windows so Ollama accepts requests from the page:
 3. Click **New**. Name: `OLLAMA_ORIGINS`. Value: your GitHub Pages address, like `https://yourname.github.io` (no trailing slash). Click OK.
 4. Start Ollama again.
 
-Then open your GitHub Pages link in Chrome or Edge. If the browser asks to allow access to devices on your local network, click Allow.
+Then open your GitHub Pages link with `#local` on the end in Chrome or Edge. The choice is remembered in that browser. If the browser asks to allow access to devices on your local network, click Allow.
 
 ## Adapting it for a client
 

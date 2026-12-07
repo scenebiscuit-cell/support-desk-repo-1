@@ -103,7 +103,7 @@ def main() -> None:
             "categories": tx.CATEGORIES, "priorities": tx.PRIORITIES, "default_priority": tx.DEFAULT_PRIORITY,
             "keywords": tx.KEYWORDS, "urgency": tx.URGENCY_WORDS, "negative": tx.NEGATIVE_WORDS,
             "positive": tx.POSITIVE_WORDS, "churn": tx.CHURN_WORDS,
-            "security_override": tx.SECURITY_OVERRIDE,
+            "security_override": tx.SECURITY_OVERRIDE, "compromised": tx.COMPROMISED_WORDS,
         },
         "sets": {
             "sample": run_set(ROOT / "data" / "tickets.json", ROOT / "data" / "labels.json", kb, macros,
@@ -141,7 +141,9 @@ def main() -> None:
     portal = replace_once(portal, "/*__DESK_STORE__*/", desk_store, "portal/template.html")
     portal = replace_once(portal, "/*__SEA_LIFE__*/", sea_life, "portal/template.html")
     portal = set_worker_url(portal, worker_url, "portal/template.html")
-    portal_data = {"kb": data["kb"], "thresholds": data["thresholds"], "max_input": CHAT_MAX_INPUT}
+    # The security patterns let the request form skip self-help suggestions for a possible account compromise.
+    portal_data = {"kb": data["kb"], "thresholds": data["thresholds"], "max_input": CHAT_MAX_INPUT,
+                   "security_override": tx.SECURITY_OVERRIDE}
     portal_blob = json.dumps(portal_data, ensure_ascii=False).replace("</", "<\\/")
     portal_out = replace_once(portal, "/*__PORTAL_DATA__*/null", portal_blob, "portal/template.html")
     (ROOT / "portal" / "index.html").write_text(portal_out, encoding="utf-8")

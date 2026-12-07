@@ -144,13 +144,17 @@ Two tips: removing someone credits their unused time to your next invoice, and c
 Best,
 Alex
 Pharos Support"
-H-12,security,urgent,neutral,False,True,M18,security vulnerability_report,Login I don't recognize,1.0,rules,"Hi Beth,
+H-12,security,urgent,neutral,False,True,M24,security suspicious_activity,Login I don't recognize,1.0,rules,"Hi Beth,
 
-Thank you for contacting Pharos, and for reporting this responsibly and keeping it private. I've escalated it to our security team, and they'll review it as a priority.
+Thank you for contacting Pharos. I've escalated this to our security team, and they'll review the activity on your account as a priority.
 
-Please send the reproduction steps to security@pharos.example rather than replying here, and our security team will follow up with you directly. We'd appreciate you holding off on any public disclosure while we investigate and fix it.
+Please do these three things now:
 
-Thanks again for helping keep our customers safe.
+1. Reset your password.
+2. Go to Profile > Security and click Sign out everywhere.
+3. Turn on two-factor authentication on the same page.
+
+We'll never ask for your password. A member of our security team will follow up with what they find.
 
 Best,
 Alex
@@ -429,13 +433,17 @@ Either way, I'm here if you need anything.
 Best,
 Alex
 Pharos Support"
-H-35,security,urgent,neutral,False,True,M18,security vulnerability_report,Weird login from another country,1.0,rules,"Hi Omar,
+H-35,security,urgent,neutral,False,True,M24,security suspicious_activity,Weird login from another country,1.0,rules,"Hi Omar,
 
-Thank you for contacting Pharos, and for reporting this responsibly and keeping it private. I've escalated it to our security team, and they'll review it as a priority.
+Thank you for contacting Pharos. I've escalated this to our security team, and they'll review the activity on your account as a priority.
 
-Please send the reproduction steps to security@pharos.example rather than replying here, and our security team will follow up with you directly. We'd appreciate you holding off on any public disclosure while we investigate and fix it.
+Please do these three things now:
 
-Thanks again for helping keep our customers safe.
+1. Reset your password.
+2. Go to Profile > Security and click Sign out everywhere.
+3. Turn on two-factor authentication on the same page.
+
+We'll never ask for your password. A member of our security team will follow up with what they find.
 
 Best,
 Alex

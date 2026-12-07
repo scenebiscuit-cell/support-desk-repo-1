@@ -79,6 +79,9 @@ CHURN_WORDS = ["looking at other", "switch to", "switching", "moving to another"
 # (urgent, a person first), whatever the keyword rules or an AI model decided. Added after both engines
 # routed two such unseen tickets (H-12, H-35) as ordinary login problems. Lowercase regular expressions;
 # the page uses the same list (build_demo.py passes it through), so keep them JavaScript-compatible.
+# Words that mean the customer's own account may be compromised (macro M24), as opposed to a
+# vulnerability report (macro M18). The page uses the same list.
+COMPROMISED_WORDS = ["hacked", "compromised", "suspicious login", "suspicious activity", "someone else"]
 SECURITY_OVERRIDE = [
     r"\blog ?ins? (?:i|we) (?:don'?t|do not|didn'?t|did not) recogni[sz]e",
     r"\b(?:log ?in|logged in|sign[- ]?in|signed in)s? from (?:another|a different|a foreign|an unknown|a strange) (?:country|location|city|device)",

@@ -74,7 +74,7 @@ components:
 
 Pharos takes its name from the lighthouse of Alexandria, so the palette is ocean and ancient Egypt: lapis lazuli and deep-ocean blues, Egyptian gold, and a papyrus page. The masthead is a plain lapis-to-ocean gradient (no grid) with a quiet animated gold wireframe sea whose swells roll slowly toward the reader, with occasional light spray. The sea fades out behind the headline so text stays easy to read, and a "Pause waves" control sits inline at the end of the masthead eyebrow, styled like the eyebrow (gold mono caps in a thin pill), and stops it (remembered per visitor). The lighthouse's beam sweeps across the water and turns toward the mouse while the pointer is over the masthead.
 
-Below the masthead the page is a calm operations console: a frosted sticky tab bar, then each tool as a pair of panels (the work on the left, the "why" on the right). The agent demo (`index.html`, `demo/`) and the public help portal (`portal/`) share this system.
+Below the masthead the page is a calm operations console: a frosted sticky tab bar, then each tool as one workspace: a single surface under a 2px ink rule, split into panes by hairlines (the work on the left, the "why" or the details on the right). The agent demo (`index.html`, `demo/`) and the public help portal (`portal/`) share this system.
 
 **Key Characteristics:**
 - Lapis-to-ocean gradient masthead (no grid lines) with a subtle canvas wave animation; the Pause waves control is inline in the eyebrow line.
@@ -111,14 +111,19 @@ Night-sea navy page (#0a0f1c) and panels (#111829), warm parchment text (#ebe6d9
 
 ### Hierarchy
 - **Headline** (700, clamp 34–56px, line-height 1): product name in the masthead.
-- **Section** (700, 26px) with a muted subtitle, over a 2px ink rule.
-- **Panel title** (700, 21px) over a 2px ink rule.
+- **Section** (700, clamp 28–36px) with a muted subtitle and a one-paragraph description under it, sitting on the page.
+- **Pane title** (700, 21px) over a 1px rule inside the workspace.
 - **Body** (400, 15px, 1.5).
 - **Label** (500–600, 11–11.5px mono, tracked uppercase): eyebrows, speaker labels, metadata.
 
 ## Layout
 
-Centered 1240px container (920px for the portal) with 16px safe-area-aware gutters. The masthead holds the eyebrow, lighthouse and headline, tagline, credit row, and headline stats. A frosted sticky nav holds the section tabs, command palette (Ctrl K) and theme switch. Chat and triage use two panels on wide screens and stack on phones.
+Centered 1360px container (920px for the portal) with 16px safe-area-aware gutters. The masthead holds the eyebrow, lighthouse and headline, tagline, credit row, and headline stats. A frosted sticky nav holds the section tabs, command palette (Ctrl K) and theme switch. Each tool is one workspace (`.work`): sheet fill, 1px rule, a 2px ink top rule, a soft drop shadow, and panes divided by 1px rules instead of separate cards.
+
+- **Help chat:** conversation (3fr) | search trace on tint (2fr).
+- **Agent desk:** a tint toolbar (queue switcher, counts), then queue (320px, sticky under the nav) | ticket | details on tint (270px).
+- **Macro library:** search and a list of every macro (380px, sticky) | the chosen macro in full. No clamped previews.
+- Panes stack below 920px, with a 2px ink rule between the list and the detail.
 
 ## Motion
 
@@ -131,15 +136,15 @@ Centered 1240px container (920px for the portal) with 16px safe-area-aware gutte
 
 - **Buttons:** 8px radius, 1.5px rule border, 700 weight; primary is lapis fill. Masthead buttons are translucent pills with a gold border.
 - **Chips and pills:** mono, pill-shaped, tint fill with a rule border; priorities use solid semantic fills.
-- **Panels:** sheet fill, 1px rule, 8px radius, light shadow; header has a 2px ink rule.
+- **Workspace:** sheet fill, 1px rule, 2px ink top rule, 4px top and 8px bottom corners, soft drop shadow; pane headers have a 1px rule. Standalone cards (the portal form, "Measured, not guessed") keep the 8px radius.
 - **Chat:** bot bubbles are tint with a 4px lapis left edge; handoffs switch to the warn colors; user bubbles are solid lapis.
 - **Verdict stamps:** bordered blocks with a 5px top edge in the semantic color.
 
 ## How it works tab
 
-- **Flow steps:** 16px-radius cards, all with the same soft lapis tint fading into the sheet and a numbered badge (gold numeral on a lapis disc). On hover a card warms to gold (gold tint fades in over 0.25 s, gold border and badge, amber label) and lifts 2px. Two columns on phones.
+- **Flow steps:** a connected run, not cards: a numbered badge (gold numeral on a lapis disc) joined to the next by a 2px rule, then label, title, and one line of text. The human step (Review) has a gold badge. On hover the badge and its connector warm to gold. Six across on wide screens, three below 1000px, two on phones.
 - **Group dividers:** each card group (steps, the three tools, the request loop, runs/measured) is separated by the same 2px ink rule as the section header.
-- **Notes as bento cards:** sheet cards with a 3px lapis → ocean → gold top line and a small gold dot before each heading.
+- **Notes:** the three tools are plain columns divided by hairlines; "A request, end to end" and "Runs four ways" are plain text beside a card. Only "Try both sides" and "Measured, not guessed" are cards (3px lapis → ocean → gold top line). Every heading keeps the small gold dot.
 - **Feature card ("Try both sides"):** the masthead's lapis-and-ocean gradient with a faint gold glow, gold heading, and a gold primary button, so the hands-on demo stands out.
 
 ## Service desk (Jira Service Management model)

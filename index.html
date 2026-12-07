@@ -135,7 +135,7 @@ kbd{font:600 11px/1 var(--f-mono);border:1px solid var(--rule);border-bottom-wid
 /* ---------- page + section heads ---------- */
 .wrap{max-width:1240px;margin:0 auto;padding-block:28px 40px}
 section.view{display:grid;gap:22px}
-.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 24px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.sec-head{display:grid;justify-content:start;align-items:start;gap:6px}
 .sec-head h2{font-size:26px;font-weight:700}
 .sec-head h2 span{font-family:var(--f-body);font-size:15px;font-weight:600;color:var(--muted);margin-left:6px}
 .sec-head p{margin:0;color:var(--muted);font-size:13.5px;max-width:72ch}
@@ -481,6 +481,101 @@ details.data .evalt{padding:0 14px 12px}
   .ctabs button{min-height:44px}
   .tabs button{min-height:40px}
 }
+/* ---------- layout v2: each tool is one workspace ----------
+   The section heading sits on the page; under it, one surface with a 2px ink top rule holds the whole tool,
+   split into panes by hairlines (work on the left, the "why" or the details on the right). */
+.band-in,.secnav-in,.wrap{max-width:1360px}
+section.view{gap:18px}
+.sec-head h2{font-size:clamp(28px, 3vw, 36px);line-height:1.05;letter-spacing:-.01em}
+.sec-head h2 span{font-size:16px;margin-left:8px}
+.sec-head p{font-size:15px;max-width:78ch}
+.work{background:var(--sheet);border:1px solid var(--rule);border-top:2px solid var(--ink);border-radius:4px 4px 8px 8px;overflow:clip;min-width:0;
+  box-shadow:0 1px 2px rgba(18,26,43,.05),0 26px 48px -34px rgba(18,26,43,.5)}
+.work .pane{background:none;border:0;border-radius:0;box-shadow:none}
+.work .pane-h{margin:0;padding:14px 20px 12px;border-bottom:1px solid var(--rule)}
+/* chat: conversation | what the Keeper checked */
+.chat-grid.work{gap:0;align-items:stretch;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.chat-grid.work>.pane+.pane{border-left:1px solid var(--rule);background:var(--tint)}
+.chat-grid.work .chat{height:min(680px, 78svh);max-height:none}
+.chat-grid.work .bar{background:var(--sheet)}
+.msg{max-width:min(88%, 62ch)}
+/* agent desk: toolbar, then queue | ticket | details */
+.desk .tri-top{padding:12px 16px;border-bottom:1px solid var(--rule);background:var(--tint)}
+.desk .tri-grid{gap:0;grid-template-columns:minmax(0,320px) minmax(0,1fr)}
+.desk .queue{border-right:1px solid var(--rule);position:sticky;top:58px;max-height:calc(100svh - 58px);align-self:start}
+.desk .qprog{border-bottom:1px solid var(--rule)}
+@media (min-width:1101px){ .desk .issue{grid-template-columns:minmax(0,1fr) minmax(0,270px)} }
+.desk .issue-side{border-radius:0}
+.desk .detail{padding:22px 24px}
+/* macro library: list | the chosen macro in full */
+.mac-work{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);align-items:start}
+.mac-side{display:grid;grid-template-rows:auto minmax(0,1fr);border-right:1px solid var(--rule);position:sticky;top:58px;max-height:calc(100svh - 58px);min-width:0}
+.mac-work .mac-top{padding:12px 16px;border-bottom:1px solid var(--rule);background:var(--tint);align-items:center}
+.mac-work .mac-top input,.mac-work .mac-top select{background:var(--sheet)}
+.mac-work .mac-top input{flex:1 1 100%}
+.mac-work .mac-top select{flex:1 1 150px;min-width:0}
+.mac-count{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mac-list{overflow-y:auto;min-height:0}
+.mac-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:11px 16px;cursor:pointer;min-height:44px;transition:background .15s}
+.mac-row:hover{background:var(--tint)}
+.mac-row[aria-current="true"]{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.mac-row:focus-visible{outline-offset:-3px}
+.mac-row .mono{color:var(--accent);font-weight:600}
+.mac-row .t{font-weight:600;font-size:14px;line-height:1.3}
+.mac-row .row{grid-column:2;display:flex;gap:6px;flex-wrap:wrap}
+.mac-detail{min-width:0;scroll-margin-top:72px}
+.mac-detail .mac{padding:26px 28px 30px;gap:14px;border-radius:0}
+.mac-detail .mac-h{align-items:center;flex-wrap:wrap}
+.mac-detail .mac-h h3{font-size:clamp(21px, 2.2vw, 26px);line-height:1.15;flex:1 1 260px}
+.mac-detail .mac-h .mono{font-size:13px}
+.mac-detail pre{font-size:14.5px;padding:16px 18px;max-width:76ch}
+.mac-detail .internal{max-width:76ch}
+/* how it works: a connected run of steps, then plain columns; cards only where something is hands-on or measured */
+.flow{gap:22px 0;grid-template-columns:repeat(6,minmax(0,1fr));padding:6px 0 4px}
+.step,.step:hover{background:none;border:0;border-radius:0;box-shadow:none;transform:none;padding:42px 18px 0 0}
+.step::before{top:0;left:0;right:auto;width:28px;height:28px}
+.step::after{inset:13px 8px auto 38px;height:2px;border-radius:2px;background:var(--rule);opacity:1;transition:background .25s ease}
+.step:last-child::after{display:none}
+.step:hover::after{background:var(--band-hi)}
+.step b{padding-right:0;font-size:18px;line-height:1.2}
+.step span{font-size:13.5px}
+.step.human::before{background:var(--band-hi);color:#1d1f2a}
+.notes.trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.notes.trio>div,.notes>div.plain{background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;padding:0}
+.notes.trio>div::before,.notes>div.plain::before{display:none}
+.notes.trio>div{padding-right:28px}
+.notes.trio>div+div{padding-left:28px;border-left:1px solid var(--rule)}
+.notes.trio>div:last-child{padding-right:0}
+.notes.trio h3,.notes>div.plain h3{font-size:21px;color:var(--ink)}
+.notes.pair-a{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start}
+.notes.pair-b{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;align-items:start}
+.notes>div.plain p,.notes>div.plain li,.notes.trio p{max-width:68ch}
+@media (max-width:1000px){
+  .flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .step:nth-child(3n)::after{display:none}
+}
+@media (max-width:920px){
+  .chat-grid.work{grid-template-columns:minmax(0,1fr)}
+  .chat-grid.work>.pane+.pane{border-left:0;border-top:1px solid var(--rule)}
+  .chat-grid.work .chat{height:min(580px, 76svh)}
+  .desk .tri-grid{grid-template-columns:minmax(0,1fr)}
+  .desk .queue{position:static;max-height:360px;border-right:0;border-bottom:2px solid var(--ink)}
+  .mac-work{grid-template-columns:minmax(0,1fr)}
+  .mac-side{position:static;max-height:none;border-right:0;border-bottom:2px solid var(--ink)}
+  .mac-list{max-height:320px}
+  .notes.trio,.notes.pair-a,.notes.pair-b{grid-template-columns:minmax(0,1fr);gap:22px}
+  .notes.trio>div,.notes.trio>div+div{padding:0;border-left:0}
+  .notes.trio>div+div{padding-top:20px;border-top:1px solid var(--rule)}
+}
+@media (max-width:640px){
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step:nth-child(3n)::after{display:block}
+  .step:nth-child(2n)::after{display:none}
+  .desk .detail{padding:18px 16px}
+  .desk .tri-top{padding:12px}
+  .mac-detail .mac{padding:20px 16px 24px}
+  .work .pane-h{padding-inline:16px}
+}
 </style>
 
 <a class="skip" href="#main">Skip to the demo</a>
@@ -529,7 +624,7 @@ details.data .evalt{padding:0 14px 12px}
   <!-- HELP CHAT -->
   <section class="view" id="chat" role="tabpanel" aria-labelledby="tab-chat">
     <div class="sec-head"><h2>Help chat <span>Ask the Keeper</span></h2><p>Answers only from Pharos's own help articles and shows its sources. When the docs don't cover a question, it hands off to a person instead of guessing.</p></div>
-    <div class="chat-grid">
+    <div class="chat-grid work">
       <div class="pane chat">
         <div class="pane-h">
           <h2>Ask the Keeper</h2>
@@ -561,6 +656,7 @@ details.data .evalt{padding:0 14px 12px}
   <!-- TRIAGE -->
   <section class="view" id="triage" role="tabpanel" aria-labelledby="tab-triage" hidden>
     <div class="sec-head"><h2>Agent desk <span>Triage, reply, resolve</span></h2><p>Requests from the help portal and email land in <b>Live requests</b>. Every ticket gets a category, priority, sentiment, churn-risk flag, the best macro, an SLA clock, and a draft reply grounded in the docs. Reply to the customer or add an internal note, then set the status. Refunds, outages, and security reports are flagged for a person before anything is sent.</p></div>
+    <div class="desk work">
     <div class="tri-top">
       <div class="seg" id="set-seg">
         <button aria-pressed="false" data-set="live">Live requests</button>
@@ -574,16 +670,23 @@ details.data .evalt{padding:0 14px 12px}
       <div class="pane queue" id="queue"></div>
       <div class="pane" id="detail"></div>
     </div>
+    </div>
   </section>
 
   <!-- MACROS -->
   <section class="view" id="macros" role="tabpanel" aria-labelledby="tab-macros" hidden>
     <div class="sec-head"><h2>Macro library <span>24 on-policy replies</span></h2><p>Each macro sets tags, priority, and status and carries an internal note for the agent. Highlighted fields are filled in per ticket. Exports to CSV for most helpdesks.</p></div>
-    <div class="mac-top">
-      <input id="mac-q" placeholder="Search macros (refund, 2FA, Slack…)" aria-label="Search macros">
-      <select id="mac-cat" aria-label="Filter by category"><option value="">All categories</option></select>
+    <div class="mac-work work">
+      <div class="mac-side">
+        <div class="mac-top">
+          <input id="mac-q" placeholder="Search macros (refund, 2FA, Slack…)" aria-label="Search macros">
+          <select id="mac-cat" aria-label="Filter by category"><option value="">All categories</option></select>
+          <span class="mac-count" id="mac-count" aria-live="polite"></span>
+        </div>
+        <div class="mac-list" id="mac-list" role="group" aria-label="Macros"></div>
+      </div>
+      <div class="mac-detail" id="mac-grid"></div>
     </div>
-    <div class="mac-grid" id="mac-grid"></div>
   </section>
 
   <!-- HOW -->
@@ -597,7 +700,7 @@ details.data .evalt{padding:0 14px 12px}
       <div class="step human"><span class="eyebrow">Review</span><b>Agent approves</b><span>Refunds, identity checks, and escalations stay with people</span></div>
       <div class="step"><span class="eyebrow">Out</span><b>Customer sees the reply</b><span>In My requests on the help portal. Internal notes stay internal</span></div>
     </div>
-    <div class="notes">
+    <div class="notes trio">
       <div>
         <h3>Help chat</h3>
         <p>Answers from the company's own articles and cites the source. A confidence check on every answer means questions the docs don't cover go to a person, along with the conversation so far.</p>
@@ -611,8 +714,8 @@ details.data .evalt{padding:0 14px 12px}
         <p>Consistent, on-policy replies the whole team can use, exportable as CSV for most helpdesks. The triage step picks the right macro and fills in the specifics.</p>
       </div>
     </div>
-    <div class="notes">
-      <div>
+    <div class="notes pair-a">
+      <div class="plain">
         <h3>A request, end to end</h3>
         <ol class="loop">
           <li><b>Ask.</b> The customer asks the Keeper in the help portal. If the docs cover it, they're done.</li>
@@ -629,8 +732,8 @@ details.data .evalt{padding:0 14px 12px}
         <p>Requests are saved only in your browser, so every visitor gets a private sandbox. In production they'd live on the server, with a support address feeding them in through Cloudflare Email Routing.</p>
       </div>
     </div>
-    <div class="notes">
-      <div>
+    <div class="notes pair-b">
+      <div class="plain">
         <h3>Runs four ways</h3>
         <ul>
           <li><b>Offline rules:</b> keyword rules and macros, free and instant, no AI needed.</li>
@@ -1649,23 +1752,34 @@ cloudReady.then(ok => { if (ok){ renderDetail(); if (curSet==="own") renderQueue
 /* ---------- macros ---------- */
 const cats = [...new Set(D.macros.map(m=>m.category))];
 $("#mac-cat").innerHTML += cats.map(c=>`<option value="${c}">${catLabel(c)}</option>`).join("");
-const openMacros = new Set();
+let curMacro = null;
 function renderMacros(){
   const q = $("#mac-q").value.toLowerCase().trim(), c = $("#mac-cat").value;
   const list = D.macros.filter(m => (!c || m.category===c) && (!q || (m.title+" "+m.body+" "+m.actions.tags.join(" ")).toLowerCase().includes(q)));
-  $("#mac-grid").innerHTML = list.length ? list.map(m=>`<article class="pane mac">
-    <div class="mac-h"><span class="mono">${m.id}</span><h3>${esc(m.title)}</h3>${m.body?`<button class="btn" data-copy="${m.id}">Copy</button>`:""}</div>
+  if (!list.some(m => m.id === curMacro)) curMacro = list[0]?.id || null;
+  $("#mac-count").textContent = list.length === D.macros.length ? `${list.length} macros` : `${list.length} of ${D.macros.length}`;
+  $("#mac-list").innerHTML = list.map(m=>`<button type="button" class="mac-row" data-mac="${m.id}" ${m.id===curMacro?'aria-current="true"':""}>
+    <span class="mono">${m.id}</span><span class="t">${esc(m.title)}</span>
+    <span class="row">${catChip(m.category)}<span class="pill p-${m.actions.priority}">${m.actions.priority}</span></span></button>`).join("");
+  const m = MACROS[curMacro];
+  $("#mac-grid").innerHTML = m ? `<article class="mac">
+    <div class="mac-h"><span class="mono">${m.id}</span><h3>${esc(m.title)}</h3>${m.body?`<button class="btn" data-copy="${m.id}">Copy reply</button>`:""}</div>
     <div class="meta">${catChip(m.category)}<span class="pill p-${m.actions.priority}">${m.actions.priority}</span><span class="chip">status: ${m.actions.status}</span>${m.actions.tags.map(t=>`<span class="chip">#${esc(t)}</span>`).join("")}</div>
     ${m.internal_note?`<div class="internal">${esc(m.internal_note)}</div>`:""}
-    <pre class="${m.body.split("\n").length > 7 && !openMacros.has(m.id) ? "clamped" : ""}">${m.body ? esc(m.body).replace(/\{\{(\w+)\}\}/g,'<span class="ph">$1</span>') : "No reply is sent. The ticket is closed and marked as spam."}</pre>
-    ${m.body.split("\n").length > 7 ? `<button class="linkbtn" data-more="${m.id}">${openMacros.has(m.id) ? "Show less" : "Show full reply"}</button>` : ""}
-  </article>`).join("") : `<div class="empty"><p class="note">No macros match “${esc(q)}”${c ? ` in ${esc(catLabel(c))}` : ""}.</p><button class="btn" id="mac-clear">Clear search</button></div>`;
+    <pre>${m.body ? esc(m.body).replace(/\{\{(\w+)\}\}/g,'<span class="ph">$1</span>') : "No reply is sent. The ticket is closed and marked as spam."}</pre>
+  </article>` : `<div class="empty"><p class="note">No macros match “${esc(q)}”${c ? ` in ${esc(catLabel(c))}` : ""}.</p><button class="btn" id="mac-clear">Clear search</button></div>`;
   const clr = $("#mac-clear"); if (clr) clr.addEventListener("click", () => { $("#mac-q").value = ""; $("#mac-cat").value = ""; renderMacros(); $("#mac-q").focus(); });
 }
 $("#mac-q").addEventListener("input", renderMacros); $("#mac-cat").addEventListener("change", renderMacros);
+$("#mac-list").addEventListener("click", e => {
+  const r = e.target.closest("[data-mac]"); if (!r) return;
+  curMacro = r.dataset.mac; renderMacros();
+  $(`#mac-list [data-mac="${curMacro}"]`)?.focus({preventScroll:true});
+  // stacked layout (phones): bring the chosen macro into view
+  if (matchMedia("(max-width:920px)").matches) $("#mac-grid").scrollIntoView({block:"start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
+});
 $("#mac-grid").addEventListener("click", e => {
   const b = e.target.closest("[data-copy]"); if (b) return copyText(MACROS[b.dataset.copy].body, b);
-  const mo = e.target.closest("[data-more]"); if (mo){ const id = mo.dataset.more; openMacros.has(id) ? openMacros.delete(id) : openMacros.add(id); renderMacros(); }
 });
 renderMacros();
 

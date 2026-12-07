@@ -97,7 +97,7 @@ FORM: One single-column help conversation in the same visual system as the agent
     .band-link:hover { border-color: var(--band-hi); }
 
     main { padding-block: 28px 44px; }
-    .welcome { margin: 0 0 16px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+    .welcome { margin: 0 0 14px; }
     .welcome h2 { margin: 0; font: 700 clamp(24px, 3vw, 30px)/1.12 var(--display); }
     .welcome p { max-width: 66ch; margin: 6px 0 0; color: var(--muted); }
 
@@ -226,6 +226,15 @@ FORM: One single-column help conversation in the same visual system as the agent
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
     }
+    /* ---------- layout v2 (matches the agent desk): the heading sits on the page; each tool is one surface
+       under a 2px ink rule ---------- */
+    .welcome h2 { font-size: clamp(28px, 3.4vw, 36px); line-height: 1.05; letter-spacing: -.01em; }
+    .welcome p { font-size: 15px; }
+    .conversation, .card { border-top: 2px solid var(--ink); border-radius: 4px 4px 8px 8px;
+      box-shadow: 0 1px 2px rgba(18,26,43,.05), 0 26px 48px -34px rgba(18,26,43,.5); }
+    .chat-head { margin: 0; padding: 14px 18px 12px; border-bottom: 1px solid var(--rule); }
+    .card.form { padding: 22px 24px 24px; }
+    @media (max-width: 640px) { .card.form { padding: 16px 14px 18px; } .chat-head { padding-inline: 12px; } }
   </style>
 </head>
 <body>

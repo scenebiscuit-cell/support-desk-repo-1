@@ -1032,7 +1032,7 @@ function handoffMsg(reason, q){
   Desk.update(m => {
     id = Desk.nextKey(m);
     const now = new Date().toISOString(), p = m.profile || {};
-    const customer = {name: p.name || "Chat visitor", email: p.email || "", business: "", plan: p.plan || ""};
+    const customer = {name: p.name || "Chat visitor", anonymous: !p.name, email: p.email || "", business: "", plan: p.plan || ""};
     m.requests.push({id, created_at: now, channel: "chat", request_type: "Chat", customer, subject: q.slice(0, 140), body: q});
     m.state[id] = {status:"open", assignee:null, first_response_at:null, thread:[
       {who:"system", text: reason==="person" ? `The customer asked for a person in the help chat; it became request ${id}` : `The help chat couldn't answer from the docs; it became request ${id}`, at: now},
@@ -1117,7 +1117,7 @@ function rulesTriage(ticket){
   if (!["spam","feedback","feature_request"].includes(category) && TX.urgency.some(w=>t.includes(w))) priority = bump(priority,"high");
   if (churn && sentiment==="negative") priority = bump(priority,"high");
   const macro_id = chooseMacro(category, t, churn), m = MACROS[macro_id];
-  const [draft, missing] = fill(m.body, {customer_first_name: (ticket.customer.name||"there").split(" ")[0], agent_name: D.agent});
+  const [draft, missing] = fill(m.body, {customer_first_name: ticket.customer.anonymous ? "there" : (ticket.customer.name||"there").split(" ")[0], agent_name: D.agent});
   return { ticket_id: ticket.id, engine:"rules", category, priority, sentiment, churn_risk: churn,
     tags: [...new Set([...m.actions.tags, ...(churn?["churn_risk"]:[])])], macro_id, macro_title: m.title,
     summary: ticket.subject, draft_reply: draft, unfilled_placeholders: missing,

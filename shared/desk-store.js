@@ -7,6 +7,8 @@ const STATUS = {
   open: "Waiting for support", progress: "In progress", customer: "Waiting for customer",
   resolved: "Resolved", closed: "Closed",
 };
+// Customer satisfaction: the customer rates a resolved request in the portal; the desk and Reports show it.
+const CSAT = { great: "Great", okay: "Okay", bad: "Not good" };
 const REQUEST_TYPES = ["Billing and refunds", "Technical problem", "Account and login", "Integrations", "Feature request", "Something else"];
 const Desk = (() => {
   const blank = () => ({ v: 1, seq: 100, requests: [], state: {}, deflected: 0, profile: null });

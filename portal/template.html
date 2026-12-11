@@ -185,6 +185,14 @@ FORM: One single-column help conversation in the same visual system as the agent
     .thread .th time { color: var(--muted); font-size: 12px; }
     .thread .tb { white-space: pre-wrap; }
     .reply { display: grid; gap: 10px; }
+    .csat { display: grid; gap: 8px; margin: 14px 0; padding: 14px 16px; border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: var(--r); background: var(--tint); }
+    .csat label { font-size: 14px; font-weight: 600; }
+    .csat textarea { width: 100%; min-width: 0; min-height: 44px; padding: 9px 12px; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--r); font: inherit; font-size: 16px; color: var(--ink); }
+    .csat textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+    .csat .row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .csat-btn { min-height: 44px; padding: 8px 18px; border: 1.5px solid var(--accent); border-radius: 999px; background: var(--sheet); color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; }
+    .csat-btn:hover, .csat-btn:focus-visible { background: var(--accent); color: var(--accent-ink); }
+    .csat.done { display: block; border-left-color: #1f7a46; }
     .reply .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .dark-note { color: var(--muted); font-size: 13px; }
     .pnav .short { display: none; }
@@ -241,7 +249,7 @@ FORM: One single-column help conversation in the same visual system as the agent
   <header class="band">
     <canvas class="sea" id="sea" data-horizon=".52" aria-hidden="true"></canvas>
     <div class="wrap masthead">
-      <svg class="lighthouse" id="lamp" data-ox=".5" data-oy=".22" viewBox="20 6 48 86" aria-hidden="true"><path d="M35 19 L44 10 L53 19 Z" fill="var(--band-ink)"/><rect x="37" y="19" width="14" height="12" rx="1.5" fill="var(--band-hi)"/><rect x="40" y="21" width="8" height="7" rx="1" fill="#fff6d8"/><path d="M35 32 L53 32 L58 82 L30 82 Z" fill="var(--band-ink)"/><path d="M34 48 L55 48 L56 54 L33 54 Z" fill="var(--band-hi)"/><path d="M32 66 L56 66 L57 72 L31 72 Z" fill="var(--band-hi)"/><rect x="23" y="83" width="42" height="5" rx="2" fill="var(--band-soft)"/></svg>
+      <svg class="lighthouse" id="lamp" data-ox=".5" data-oy=".22" viewBox="20 6 48 86" aria-hidden="true"><g fill="#f6eedf" stroke="#f6eedf" stroke-width="6.5" stroke-linejoin="round"><path d="M37.5 19.5 A6.5 6.5 0 0 1 50.5 19.5 Z"/><circle cx="44" cy="10.6" r="1.7"/><rect x="38" y="19.5" width="12" height="11.5" rx="1"/><rect x="32.5" y="31" width="23" height="4.5" rx="1.5"/><path d="M36 35.5 L52 35.5 L57 79 L31 79 Z"/><rect x="26.5" y="79" width="35" height="8" rx="2.5"/></g><g stroke="#0c1f4a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M44 13 V11.5" fill="none" stroke-width="2.2"/><circle cx="44" cy="10.6" r="1.7" fill="#0c1f4a"/><path d="M37.5 19.5 A6.5 6.5 0 0 1 50.5 19.5 Z" fill="#0c1f4a"/><rect x="38" y="19.5" width="12" height="11.5" rx="1" fill="#ffe9a3"/><path d="M44 19.5 V31" fill="none" stroke-width="1.8"/><path d="M36 35.5 L52 35.5 L57 79 L31 79 Z" fill="#f6eedf"/><path d="M34.75 46 L53.25 46 L53.99 52.5 L34.01 52.5 Z" fill="#ebc874"/><path d="M32.93 62 L55.07 62 L55.81 68.5 L32.19 68.5 Z" fill="#ebc874"/><rect x="42.4" y="39.5" width="3.2" height="4.8" rx="1.6" fill="#0c1f4a" stroke="none"/><path d="M41 79 V74 A3 3 0 0 1 47 74 V79 Z" fill="#0c1f4a" stroke="none"/><rect x="32.5" y="31" width="23" height="4.5" rx="1.5" fill="#0c1f4a"/><rect x="26.5" y="79" width="35" height="8" rx="2.5" fill="#ebc874"/><path d="M31.5 83 H37 M41 83 H47 M51 83 H56.5" fill="none" stroke-width="1.8"/></g></svg>
       <div class="brand">
         <div class="eyebrow">Pharos · Help center <span class="eb-sep" aria-hidden="true">·</span><button class="seabtn" id="seaToggle" type="button" aria-pressed="false" hidden>Pause waves</button></div>
         <h1>How can we help?</h1>
@@ -738,6 +746,11 @@ FORM: One single-column help conversation in the same visual system as the agent
           <span class="lozenge" data-s="${st.status}">${escH(STATUS[st.status])}</span></div>
         <p class="dark-note" style="margin:4px 0 0">${escH(r.id)} · ${escH(r.request_type)} · raised ${escH(ago(r.created_at))}</p>
         <ol class="thread">${items}</ol>
+        ${st.status !== "resolved" && st.status !== "closed" ? "" : st.csat
+          ? `<p class="csat done" role="status">You rated this request <b>${escH(CSAT[st.csat.score] || st.csat.score)}</b>. Thanks for telling us.</p>`
+          : `<div class="csat" role="group" aria-labelledby="csat-q"><b id="csat-q">How did we do?</b>
+              <label for="csat-note">Anything to add? <span class="dark-note">(optional)</span></label><textarea id="csat-note" rows="2" maxlength="500"></textarea>
+              <div class="row">${Object.entries(CSAT).map(([k, v]) => `<button type="button" class="csat-btn" data-csat="${k}">${escH(v)}</button>`).join("")}</div></div>`}
         ${st.status === "closed" ? "" : `<form class="reply" id="req-reply"><label class="sr-only" for="rr-text">Add a reply</label>
           <textarea id="rr-text" rows="4" placeholder="${st.status === "resolved" ? "Still having trouble? Reply to reopen this request." : "Add a reply for our support team"}"></textarea>
           <div class="row"><button class="send" type="submit">Send</button>
@@ -752,6 +765,13 @@ FORM: One single-column help conversation in the same visual system as the agent
         Desk.update(m => { const s = Desk.ensure(m, r); s.thread.push({ who: "customer", name: r.customer.name, text, at: new Date().toISOString() }); s.status = "open"; });
         renderRequests(openId); updateCount();
       });
+      // Customer satisfaction: one tap, with an optional note. The agent desk and its Reports tab show it.
+      $("#req-detail").querySelectorAll("[data-csat]").forEach(b => b.addEventListener("click", () => {
+        const score = b.dataset.csat, note = ($("#csat-note")?.value || "").trim().slice(0, 500), at = new Date().toISOString();
+        Desk.update(m => { const s = Desk.ensure(m, r); s.csat = { score, note, at }; s.thread.push({ who: "system", text: `Rated ${CSAT[score]}`, at }); });
+        renderRequests(openId);
+        $("#req-detail .csat.done")?.focus?.();
+      }));
       const res = $("#rr-resolve");
       if (res) res.addEventListener("click", () => {
         Desk.update(m => { const s = Desk.ensure(m, r); s.status = "resolved"; s.thread.push({ who: "system", text: "You marked this request as resolved", at: new Date().toISOString() }); });

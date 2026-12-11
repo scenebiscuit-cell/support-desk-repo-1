@@ -20,7 +20,8 @@ Pharos is a fictional project-management app for small teams. I built its suppor
 |---|---|---|
 | **Help-center chatbot ("the Keeper")** | Searches 12 help articles and answers from them, citing the source | Answers only when the docs clearly cover the question; otherwise hands off to a person instead of guessing |
 | **Customer help portal** | Customers ask the Keeper first; if it can't help, they raise a request, see suggested articles while they type, and follow replies under **My requests** | Warns visitors not to share passwords or payment details |
-| **Agent desk** | Requests from the portal and email land in a live queue. Each opens like a Jira issue: conversation, reply pre-drafted from the right macro, internal notes, status, assignee, an SLA clock, and help articles to share | Refunds, outages, and security reports are always flagged for a person; drafts are never auto-sent |
+| **Agent desk** | Requests from the portal and email land in a live queue with views (Mine, Unassigned, Waiting, Done). Each opens like a Jira issue: conversation, reply pre-drafted from the right macro, internal notes, status, assignee, an SLA clock, the routing team and the rules that sent it there, the customer's other requests, and help articles to share. A warning shows when a teammate is already replying, and keyboard shortcuts (J/K, R, N, A, E) move through the queue | Refunds, outages, and security reports are always flagged for a person; drafts are never auto-sent |
+| **Reports** | First replies inside the SLA target, median first reply, customer satisfaction, questions solved by articles, and volume by category, team and priority | Live numbers come only from requests handled in that browser |
 | **Ticket triage** | Tags each ticket with category, priority, sentiment, and churn risk and picks the best macro, with rules or AI | Every result is scored against hand labels |
 | **Macro library** | 24 on-policy replies with tags, status actions, and internal notes; exports to CSV for any helpdesk | One consistent policy answer, whoever is on shift |
 
@@ -69,6 +70,10 @@ Every ticket has a hand label (correct category and priority), so accuracy is sc
 The safety net was added *after* both engines missed the same two security reports (H-12, H-35), so those two tickets are no longer truly unseen for it. The rows above it are the honest blind scores; the net's value is that this whole class of incident can't be misrouted again.
 
 ![Accuracy chart](screenshots/accuracy.png)
+
+The **Reports** tab shows the same kind of numbers for the desk itself: first replies inside the SLA target, satisfaction from portal ratings, questions solved by articles, and volume by category, team and priority.
+
+![The Reports tab](screenshots/reports.png)
 
 **What the misses taught me.**
 - **The AI reads intent the rules can't.** It recognized "Billed for wrong plan" and "Charged for 14 seats, we only have 9" as refund requests, and knew that reusing a board *named* "Refund Requests" is a setup question, not a refund.
@@ -149,6 +154,7 @@ node tests/worker_voice.mjs    # the Worker's draft cleanup
 node tests/worker_email.mjs    # the Worker's real-email path: allowlist, reading the email, /inbox
 python -m http.server 8000 & node tests/e2e_desk.js   # portal -> agent desk -> portal, end to end (needs Playwright)
 node tests/e2e_inbox.js        # a real email arriving on the agent desk, with a stand-in Worker (same server)
+node tests/e2e_features.js     # views, shortcuts, routing, collision warnings, customer history, CSAT, Reports (same server)
 ```
 
 See **Results** above for the current numbers. To score an AI backend on the unseen set, add `--backend ollama` (or `anthropic`) to the second command.
@@ -158,7 +164,8 @@ See **Results** above for the current numbers. To score an AI backend on the uns
 `demo/index.html` is self-contained. Open it in a browser, or share the published version.
 
 - **Help chat** shows which doc sections matched, how strongly, and why the bot answered or handed off.
-- **Agent desk** has four queues: **Live requests** (from the help portal and simulated email), the 20 **sample** and 36 **unseen** test tickets, and **Try your own** for any pasted ticket. Every ticket opens as an issue view with the conversation, reply and internal-note tabs, status, assignee, SLA, and knowledge-base suggestions.
+- **Agent desk** has four queues: **Live requests** (from the help portal and simulated email), the 20 **sample** and 36 **unseen** test tickets, and **Try your own** for any pasted ticket. Every ticket opens as an issue view with the conversation, reply and internal-note tabs, status, assignee, SLA, routing, the customer's other requests, and knowledge-base suggestions. Open the same ticket in two tabs to see the collision warning; a demo teammate, Sam, is mid-reply on one sample refund.
+- **Reports** shows how the desk is doing: SLA, satisfaction from portal ratings, deflection, and volume by category, team and priority.
 - **Macro library** is searchable and copyable.
 - **AI mode**: on the live site, "AI answer" and "Draft with AI" use the Cloudflare Worker. With Ollama running locally and local AI switched on (see below), local-AI buttons appear too. Without either, the page runs on the offline engine, so it always works.
 
@@ -240,7 +247,7 @@ portal/template.html → portal/index.html (public help portal: Ask the Keeper, 
 shared/desk-store.js     the shared request store, inlined into both pages by build_demo.py
 DESIGN.md, PRODUCT.md     design system and product notes
 assets/                   favicon and home-screen icons (lighthouse)
-screenshots/              images used in this README (hero.png is also the link-preview image)
+screenshots/              images used in this README; card.png is the link-preview card
 tests/                   parity, Worker voice, and end-to-end desk tests
 worker/                  Cloudflare Worker for free live AI: worker.template.js → worker.js, wrangler.toml, README.md
 .github/workflows/        deploys the Worker when worker/ changes

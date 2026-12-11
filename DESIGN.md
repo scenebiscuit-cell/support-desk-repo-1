@@ -78,7 +78,7 @@ Below the masthead the page is a calm operations console: a frosted sticky tab b
 
 **Key Characteristics:**
 - Lapis-to-ocean gradient masthead (no grid lines) with a subtle canvas wave animation; the Pause waves control is inline in the eyebrow line.
-- Lighthouse mark beside the product name; its lamp is the beam's origin.
+- Lighthouse mark beside the product name; its lamp is the beam's origin. The mark is drawn in a bold badge style (in the spirit of Aaron Draplin's work, original artwork): thick navy outlines (2.4 units in a 48-unit box), flat cream/gold/glow fills, simple geometry, and a cream sticker border so it reads on any background. The favicon and the small eyebrow glyph use the same construction.
 - Papyrus page, off-white panels, 2px ink rules under section and panel headings.
 - Gold is for the masthead and highlights; lapis carries actions and selection.
 
@@ -150,6 +150,9 @@ Centered 1360px container (920px for the portal) with 16px safe-area-aware gutte
 ## Service desk (Jira Service Management model)
 
 - **Agent desk issue view:** two columns. Main: header (key · channel · plan), a conversation timeline (customer messages on tint, agent replies with a 4px lapis edge, internal notes on warn-soft with a dashed border, system events as small mono lines), the verdict stamp, the macro note, then the composer with **Reply to customer** / **Add internal note** tabs. Sidebar on tint: status select, assignee, SLA box (left edge green/amber/red), request details, labels, knowledge base with "Share with customer". Stacks below 1100px.
+- **Desk additions (help desk conventions):** view chips (All · Mine · Unassigned · Waiting · Done, lapis when on) in the sticky queue header; a collision banner above the timeline (info when someone is viewing, warn when someone is replying) and a matching warn tag on the queue row; a customer card at the top of the sidebar with their other requests; a **Routed to** box (4px lapis edge) listing the rules that fired; a customer-rating badge (Great = pass, Okay = info, Not good = fail). **Send and resolve** sits beside Send reply. Shortcuts (J/K, R, N, A, E, ?) are listed in a dialog and hidden on touch screens.
+- **Reports tab:** a source switch (Your desk · Demo tickets), KPI tiles (tint, 3px lapis top rule, two per row on phones), then single-color lapis bar charts by category, team and priority with a hover tooltip and a table view. No bar for a zero count.
+- **Portal rating:** resolved requests ask "How did we do?" with an optional note and three pill buttons; the answer is confirmed in place.
 - **Status lozenges:** small mono caps. Waiting for support = info, In progress = lapis, Waiting for customer = warn, Resolved/Closed = pass.
 - **Portal:** a pill nav (Ask the Keeper · Contact support · My requests with a gold count badge), a request form in a card, suggested articles in a dashed lapis box, and My requests as a list then a thread. Customers never see internal notes.
 - **SLA targets** come from the Contact support article: Business 4 business hours, Team 1 business day, Free 2 business days, outages and security around the clock (clock hours in the demo).

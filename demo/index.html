@@ -10,10 +10,12 @@
 <meta property="og:title" content="Pharos Support Desk · AI support ops demo by Nick Lax">
 <meta property="og:description" content="A help portal with a docs-grounded chatbot, a Jira-style agent desk with AI triage and SLA tracking, and a macro library, measured on 36 unseen tickets.">
 <meta property="og:url" content="https://scenebiscuit.com/support-desk-repo-1/">
-<meta property="og:image" content="https://scenebiscuit.com/support-desk-repo-1/screenshots/hero.png">
-<meta property="og:image:width" content="1400">
-<meta property="og:image:height" content="875">
+<meta property="og:image" content="https://scenebiscuit.com/support-desk-repo-1/screenshots/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pharos Support Desk: a help chat grounded in the docs, a Jira-style agent desk with AI triage, and reports. Created by Nick Lax.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://scenebiscuit.com/support-desk-repo-1/screenshots/card.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -260,6 +262,54 @@ section.view{display:grid;gap:22px}
 .own textarea{min-height:150px;resize:vertical}
 .own .row{display:flex;gap:10px;flex-wrap:wrap}
 .own .row label{flex:1 1 140px}
+
+/* ---------- desk: views, collision warning, routing, customer, ratings, shortcuts ---------- */
+.qviews{display:flex;flex-wrap:wrap;gap:6px}
+.qviews button{border:1px solid var(--rule);background:var(--sheet);color:var(--muted);border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:600;cursor:pointer;min-height:30px}
+.qviews button:hover{border-color:var(--accent);color:var(--ink)}
+.qviews button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.qviews .count{font:600 11px/1 var(--f-mono);margin-left:2px}
+.qnone{margin:0;padding:18px 16px;color:var(--muted);font-size:14px}
+.watch{font:600 10.5px/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;padding:4px 7px;border-radius:4px;background:var(--warn-soft);color:var(--warn);white-space:nowrap}
+.watch::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:1px}
+.presence{border:1px solid var(--info);border-left-width:5px;border-radius:var(--r);background:var(--info-soft);padding:10px 14px;font-size:14px}
+.presence.typing{border-color:var(--warn);background:var(--warn-soft)}
+.presence .tag{font:600 10.5px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-left:4px}
+.cust{display:grid;gap:3px;padding-bottom:12px;border-bottom:1px solid var(--rule);min-width:0}
+.cust>b{font-size:16px}
+.cust .mono{overflow-wrap:anywhere}
+.hist{display:grid;gap:2px;margin-top:8px}
+.hist-item{display:block;text-align:left;border:0;background:none;padding:5px 0;font-size:13px;color:var(--ink);cursor:pointer;line-height:1.4}
+.hist-item:hover{color:var(--accent);text-decoration:underline}
+.hist-item .mono{color:var(--muted);font-size:12px}
+.route{display:grid;gap:4px;padding:10px 12px;border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:var(--r);background:var(--sheet)}
+.route b{font-family:var(--f-display);font-size:17px}
+.route ul{margin:2px 0 0;padding-left:16px;font-size:12.5px;color:var(--muted);display:grid;gap:3px}
+.rating{display:grid;gap:4px;font-size:14px}
+.csat-b{font:600 11px/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;padding:4px 7px;border-radius:4px;justify-self:start}
+.csat-b[data-s="great"]{background:var(--pass-soft);color:var(--pass)} .csat-b[data-s="okay"]{background:var(--info-soft);color:var(--info)} .csat-b[data-s="bad"]{background:var(--fail-soft);color:var(--fail)}
+.keys-open{font-size:13px;margin-left:auto} .keys-open kbd{margin-left:4px;text-decoration:none}
+@media (pointer:coarse){ .keys-open{display:none} }
+.keys-panel{padding:18px 20px 14px;width:min(460px,100%)}
+.keys-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:14px}
+.keys-h h2{font-size:20px}
+.keys-list{display:grid;grid-template-columns:max-content 1fr;gap:9px 16px;margin:0 0 12px;align-items:center}
+.keys-list dt{margin:0} .keys-list dd{margin:0;font-size:14px}
+/* ---------- reports ---------- */
+.rep{padding:18px 20px 20px;display:grid;gap:18px}
+.rep-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.rep-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,148px),1fr));gap:12px}
+@media (max-width:480px){ .rep{padding:14px} .kpi{padding:10px 12px} .kpi b{font-size:24px} .rep-row{grid-template-columns:minmax(0,104px) minmax(0,1fr) 28px} }
+.kpi{display:grid;gap:4px;align-content:start;padding:12px 14px;border:1px solid var(--rule);border-top:3px solid var(--accent);border-radius:var(--r);background:var(--tint);min-width:0}
+.kpi b{font-family:var(--f-display);font-size:30px;line-height:1.05;font-variant-numeric:tabular-nums}
+.rep-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 32px}
+.rep-chart h4{margin:0 0 8px;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.rep-row{display:grid;grid-template-columns:minmax(0,128px) minmax(0,1fr) 30px;align-items:center;gap:10px;padding:4px 0;font-size:13px}
+.rep-row>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.rep-row b{text-align:right;font-variant-numeric:tabular-nums}
+.rep-track{position:relative;height:14px}
+.rep-track i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:0 4px 4px 0;min-width:3px}
+.rep-row:hover{background:var(--tint)}
 
 /* ---------- macros ---------- */
 .mac-top{display:flex;gap:10px;flex-wrap:wrap}
@@ -582,11 +632,11 @@ section.view{gap:18px}
   <div class="band-in gutter">
     <div class="band-copy">
       <div class="eyebrow">
-        <svg width="16" height="18" viewBox="0 0 38 40" aria-hidden="true"><path d="M15 6 L19 2 L23 6 Z" fill="currentColor"/><rect x="15" y="7" width="8" height="7" rx="1" fill="currentColor"/><path d="M15 15 L23 15 L25 34 L13 34 Z" fill="currentColor"/><rect x="8" y="35" width="22" height="3" rx="1" fill="currentColor"/><path d="M2 8 L14 10.5 L14 12.5 L2 15 Z" fill="currentColor" opacity=".55"/><path d="M36 8 L24 10.5 L24 12.5 L36 15 Z" fill="currentColor" opacity=".55"/></svg>
+        <svg width="16" height="18" viewBox="0 0 38 40" aria-hidden="true"><g fill="currentColor"><circle cx="19" cy="3.6" r="1.7"/><path d="M14 9.5 A5 5 0 0 1 24 9.5 Z"/><rect x="14.5" y="10" width="9" height="5.6" rx="1"/><rect x="11.5" y="16.4" width="15" height="3.2" rx="1.2"/><path d="M14.5 20.4 H23.5 L24.2 25.6 H13.8 Z"/><path d="M13.6 27.4 H24.4 L25.6 33.4 H12.4 Z"/><rect x="8" y="34.6" width="22" height="3.8" rx="1.9"/></g><path d="M10.8 10.6 L4.5 8.2 M10.4 12.8 H3.4 M10.8 15 L4.5 17.4 M27.2 10.6 L33.5 8.2 M27.6 12.8 H34.6 M27.2 15 L33.5 17.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>
         <span><span class="eb-long">Support operations · </span>AI help desk demo</span>
         <span class="eb-sep" aria-hidden="true">·</span><button class="seabtn" id="seaToggle" type="button" aria-pressed="false" hidden>Pause waves</button>
       </div>
-      <div class="band-title"><svg class="lighthouse" id="lamp" data-ox=".5" data-oy=".22" viewBox="20 6 48 86" aria-hidden="true"><path d="M35 19 L44 10 L53 19 Z" fill="var(--band-ink)"/><rect x="37" y="19" width="14" height="12" rx="1.5" fill="var(--band-hi)"/><rect x="40" y="21" width="8" height="7" rx="1" fill="#fff6d8"/><path d="M35 32 L53 32 L58 82 L30 82 Z" fill="var(--band-ink)"/><path d="M34 48 L55 48 L56 54 L33 54 Z" fill="var(--band-hi)"/><path d="M32 66 L56 66 L57 72 L31 72 Z" fill="var(--band-hi)"/><rect x="23" y="83" width="42" height="5" rx="2" fill="var(--band-soft)"/></svg><h1>Pharos Support Desk</h1></div>
+      <div class="band-title"><svg class="lighthouse" id="lamp" data-ox=".5" data-oy=".22" viewBox="20 6 48 86" aria-hidden="true"><g fill="#f6eedf" stroke="#f6eedf" stroke-width="6.5" stroke-linejoin="round"><path d="M37.5 19.5 A6.5 6.5 0 0 1 50.5 19.5 Z"/><circle cx="44" cy="10.6" r="1.7"/><rect x="38" y="19.5" width="12" height="11.5" rx="1"/><rect x="32.5" y="31" width="23" height="4.5" rx="1.5"/><path d="M36 35.5 L52 35.5 L57 79 L31 79 Z"/><rect x="26.5" y="79" width="35" height="8" rx="2.5"/></g><g stroke="#0c1f4a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M44 13 V11.5" fill="none" stroke-width="2.2"/><circle cx="44" cy="10.6" r="1.7" fill="#0c1f4a"/><path d="M37.5 19.5 A6.5 6.5 0 0 1 50.5 19.5 Z" fill="#0c1f4a"/><rect x="38" y="19.5" width="12" height="11.5" rx="1" fill="#ffe9a3"/><path d="M44 19.5 V31" fill="none" stroke-width="1.8"/><path d="M36 35.5 L52 35.5 L57 79 L31 79 Z" fill="#f6eedf"/><path d="M34.75 46 L53.25 46 L53.99 52.5 L34.01 52.5 Z" fill="#ebc874"/><path d="M32.93 62 L55.07 62 L55.81 68.5 L32.19 68.5 Z" fill="#ebc874"/><rect x="42.4" y="39.5" width="3.2" height="4.8" rx="1.6" fill="#0c1f4a" stroke="none"/><path d="M41 79 V74 A3 3 0 0 1 47 74 V79 Z" fill="#0c1f4a" stroke="none"/><rect x="32.5" y="31" width="23" height="4.5" rx="1.5" fill="#0c1f4a"/><rect x="26.5" y="79" width="35" height="8" rx="2.5" fill="#ebc874"/><path d="M31.5 83 H37 M41 83 H47 M51 83 H56.5" fill="none" stroke-width="1.8"/></g></svg><h1>Pharos Support Desk</h1></div>
       <p><b>A light for every question.</b> Named for the Pharos, the lighthouse of ancient Alexandria. AI support ops for a small project-management software company: a help chat that answers only from the docs, ticket triage that drafts on-policy replies, and a macro library.</p>
       <div class="band-meta">
         <span>Created by <b>Nick Lax</b></span>
@@ -605,6 +655,7 @@ section.view{gap:18px}
     <div class="tabs" role="tablist">
       <button role="tab" id="tab-chat" aria-controls="chat" aria-selected="true">Help chat</button>
       <button role="tab" id="tab-triage" aria-controls="triage" aria-selected="false">Agent desk</button>
+      <button role="tab" id="tab-reports" aria-controls="reports" aria-selected="false">Reports</button>
       <button role="tab" id="tab-macros" aria-controls="macros" aria-selected="false">Macro library</button>
       <button role="tab" id="tab-how" aria-controls="how" aria-selected="false">How it works</button>
     </div>
@@ -653,7 +704,7 @@ section.view{gap:18px}
 
   <!-- TRIAGE -->
   <section class="view" id="triage" role="tabpanel" aria-labelledby="tab-triage" hidden>
-    <div class="sec-head"><h2>Agent desk <span>Triage, reply, resolve</span></h2><p>Requests from the help portal and email land in <b>Live requests</b>. Every ticket gets a category, priority, sentiment, churn-risk flag, the best macro, an SLA clock, and a draft reply grounded in the docs. Reply to the customer or add an internal note, then set the status. Refunds, outages, and security reports are flagged for a person before anything is sent.</p></div>
+    <div class="sec-head"><h2>Agent desk <span>Triage, reply, resolve</span></h2><p>Requests from the help portal and email land in <b>Live requests</b>. Every ticket gets a category, priority, sentiment, churn-risk flag, a routing team, the best macro, an SLA clock, and a draft reply grounded in the docs. Filter the queue by view, see the customer's other requests, and get a warning when a teammate is already replying. Refunds, outages, and security reports are flagged for a person before anything is sent.</p></div>
     <div class="desk work">
     <div class="tri-top">
       <div class="seg" id="set-seg">
@@ -663,6 +714,7 @@ section.view{gap:18px}
         <button aria-pressed="false" data-set="own">Try your own</button>
       </div>
       <div class="qsum" id="qsum"></div>
+      <button type="button" class="linkbtn keys-open" id="keys-open">Keyboard shortcuts <kbd>?</kbd></button>
     </div>
     <div class="tri-grid">
       <div class="pane queue" id="queue"></div>
@@ -672,6 +724,16 @@ section.view{gap:18px}
   </section>
 
   <!-- MACROS -->
+  <section class="view" id="reports" role="tabpanel" aria-labelledby="tab-reports" hidden>
+    <div class="sec-head"><h2>Reports <span>How the desk is doing</span></h2><p>The numbers a support lead checks each week: volume, first replies inside the SLA target, customer satisfaction, and questions the help articles answered without a ticket. <b>Your desk</b> counts the live requests you've handled in this browser; <b>Demo tickets</b> shows how the 56 sample and unseen tickets were triaged.</p></div>
+    <div class="work rep">
+      <div class="rep-top"><div class="seg" id="rep-seg"><button aria-pressed="true" data-src="live">Your desk</button><button aria-pressed="false" data-src="demo">Demo tickets</button></div><span class="note" id="rep-note"></span></div>
+      <div class="rep-kpis" id="rep-kpis"></div>
+      <div class="rep-charts" id="rep-charts" aria-hidden="true"></div>
+      <details class="data"><summary>Table view</summary><div class="evalt"><table id="rep-table"></table></div></details>
+    </div>
+  </section>
+
   <section class="view" id="macros" role="tabpanel" aria-labelledby="tab-macros" hidden>
     <div class="sec-head"><h2>Macro library <span>24 on-policy replies</span></h2><p>Each macro sets tags, priority, and status and carries an internal note for the agent. Highlighted fields are filled in per ticket. Exports to CSV for most helpdesks.</p></div>
     <div class="mac-work work">
@@ -760,6 +822,13 @@ section.view{gap:18px}
     <div class="kbar-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span><span><kbd>Esc</kbd> to close</span></div>
   </div>
 </div>
+<div class="kbar keys" id="keys" hidden role="dialog" aria-modal="true" aria-labelledby="keys-h">
+  <div class="kbar-panel keys-panel">
+    <div class="keys-h"><h2 id="keys-h">Keyboard shortcuts</h2><button type="button" class="linkbtn" id="keys-close">Close</button></div>
+    <dl class="keys-list" id="keys-list"></dl>
+    <p class="note">On the Agent desk, when you're not typing in a box.</p>
+  </div>
+</div>
 <div id="toast-root" aria-live="polite"></div>
 
 
@@ -836,6 +905,7 @@ async function copyText(text, btn){
 const MACROS = Object.fromEntries(D.macros.map(m=>[m.id,m]));
 const TX = D.taxonomy;
 const catLabel = c => c.replace(/_/g," ");
+const capFirst = s => String(s).charAt(0).toUpperCase() + String(s).slice(1);
 const CAT_FAMILY = {billing:"money",refund:"money",integrations:"sched",workspace_setup:"sched",notifications:"comms",bug:"comms",
   account_access:"acct",seats:"acct",data_privacy:"acct",cancellation:"risk",outage:"risk",security:"risk",
   presales:"grow",feature_request:"grow",feedback:"grow",spam:""};
@@ -1164,10 +1234,11 @@ function makeSeaLife() {
 })();
 
 /* ---------- tabs ---------- */
-const TABS = ["chat","triage","macros","how"];
+const TABS = ["chat","triage","reports","macros","how"];
 function showTab(id, setHash = true){
   TABS.forEach(t => { $("#"+t).hidden = t!==id; $("#tab-"+t).setAttribute("aria-selected", t===id); });
   if (setHash) try { history.replaceState(null,"","#"+id); } catch {}
+  window.onTabShown?.(id);
 }
 TABS.forEach(t => $("#tab-"+t).addEventListener("click", ()=>showTab(t)));
 /* Don't write #chat on first load: a fragment in the URL at load end makes the browser jump past the masthead. */
@@ -1350,6 +1421,8 @@ const STATUS = {
   open: "Waiting for support", progress: "In progress", customer: "Waiting for customer",
   resolved: "Resolved", closed: "Closed",
 };
+// Customer satisfaction: the customer rates a resolved request in the portal; the desk and Reports show it.
+const CSAT = { great: "Great", okay: "Okay", bad: "Not good" };
 const REQUEST_TYPES = ["Billing and refunds", "Technical problem", "Account and login", "Integrations", "Feature request", "Something else"];
 const Desk = (() => {
   const blank = () => ({ v: 1, seq: 100, requests: [], state: {}, deflected: 0, profile: null });
@@ -1394,7 +1467,7 @@ function ago(iso) {
 /* ---------- agent desk: queue + issue view (modeled on Jira Service Management) ---------- */
 const ORDER = {urgent:0, high:1, normal:2, low:3};
 const HANDLED = new Set(["customer","resolved","closed"]);
-let curSet = "sample", curId = null;
+let curSet = "sample", curId = null, curView = "all";
 const aiResults = {};      // ticket id -> live AI result
 const drafts = {};         // ticket id -> {reply, note, mode} the agent is still writing
 const ownTicket = {id:"YOU-1", channel:"email", customer:{name:"Jamie Rivera", email:"jamie@example.com", business:"Your business", plan:"Team"},
@@ -1451,6 +1524,119 @@ function slaState(t, r){
   return {cls: left < tg.hours*3600e3*.25 ? "soon" : "ok", text:`${fmtDur(left)} left`, why:tg.why};
 }
 
+/* ---------- queue views, like a shared inbox's Mine / Unassigned / Waiting ---------- */
+const VIEWS = [
+  ["all", "All", () => true],
+  ["mine", "Mine", st => st.assignee === "Alex" && !HANDLED.has(st.status)],
+  ["unassigned", "Unassigned", st => !st.assignee && !HANDLED.has(st.status)],
+  ["waiting", "Waiting", st => st.status === "customer"],
+  ["done", "Done", st => st.status === "resolved" || st.status === "closed"],
+];
+const inView = (view, t) => (VIEWS.find(v => v[0] === view) || VIEWS[0])[2](Desk.stateOf(t));
+function viewsHTML(rows){
+  return `<div class="qviews" role="group" aria-label="Views">${VIEWS.map(([id, label]) =>
+    `<button type="button" data-view="${id}" aria-pressed="${curView === id}">${label} <span class="count">${rows.filter(x => inView(id, x.t)).length}</span></button>`).join("")}</div>`;
+}
+function goTicket(set, id){
+  curSet = set; document.querySelectorAll("#set-seg button").forEach(x => x.setAttribute("aria-pressed", x.dataset.set === set));
+  const t = setData().tickets.find(x => x.id === id);
+  if (t && !inView(curView, t)) curView = "all";
+  curId = id; showTab("triage"); renderQueue(); renderDetail();
+}
+
+/* ---------- routing: the team a ticket goes to, and the rules that sent it there ---------- */
+const TEAM = {billing:"Billing", refund:"Billing", seats:"Billing", cancellation:"Customer Success", feedback:"Customer Success",
+  feature_request:"Product", presales:"Sales", integrations:"Technical", notifications:"Technical", workspace_setup:"Technical", bug:"Technical",
+  outage:"On-call engineering", account_access:"Trust & Safety", security:"Trust & Safety", data_privacy:"Trust & Safety", spam:"No team"};
+function routeFor(t, r){
+  const team = TEAM[r.category] || "General support", rules = [];
+  rules.push(r.category === "spam" ? "Vendor pitch → close without a reply" : `${capFirst(catLabel(r.category))} → ${team}`);
+  if (r.category === "outage" || r.category === "security") rules.push("Outage or security → page on-call, 1-hour target");
+  if (t.customer?.plan === "Business") rules.push("Business plan → 4-hour target");
+  if (r.churn_risk) rules.push("Churn risk → copy Customer Success");
+  if (ALWAYS_HUMAN.has(r.category)) rules.push("Refund, outage or security → a person approves before sending");
+  else if (r.needs_human && r.category !== "spam") rules.push("Needs a check → a person reviews the draft");
+  return {team, rules};
+}
+function routeHTML(t, r){
+  const {team, rules} = routeFor(t, r);
+  return `<div class="route"><span class="eyebrow">Routed to</span><b>${esc(team)}${team === "No team" ? "" : " team"}</b>
+    <ul aria-label="Rules that fired">${rules.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
+}
+
+/* ---------- the customer: plan, contact, and their other requests, like a CRM sidebar ---------- */
+function custHistory(t){
+  const email = (t.customer?.email || "").toLowerCase(), biz = t.customer?.business || "", out = [];
+  for (const [set, list] of [["live", Desk.data.requests], ["sample", D.sets.sample.tickets], ["unseen", D.sets.unseen.tickets]])
+    for (const x of list){
+      if (x.id === t.id) continue;
+      if ((email && (x.customer?.email || "").toLowerCase() === email) || (biz && x.customer?.business === biz)) out.push({set, t:x});
+    }
+  return out.sort((a, b) => new Date(b.t.created_at) - new Date(a.t.created_at));
+}
+function custHTML(t){
+  const c = t.customer || {}, past = curSet === "own" ? [] : custHistory(t);
+  const rated = past.map(x => Desk.stateOf(x.t).csat).filter(Boolean);
+  return `<div class="cust"><span class="eyebrow">Customer</span><b>${esc(c.name || "Customer")}</b>${c.business ? `<span>${esc(c.business)}</span>` : ""}
+    <span class="note">${c.plan && c.plan !== "None" ? esc(c.plan) + " plan" : "Not a customer yet"}${c.email ? ` · <span class="mono">${esc(c.email)}</span>` : ""}</span>
+    ${curSet === "own" ? "" : `<div class="hist"><span class="eyebrow">Other requests</span>${past.length ? past.slice(0, 3).map(x => { const st = Desk.stateOf(x.t);
+      return `<button type="button" class="hist-item" data-go="${x.set}" data-id="${esc(x.t.id)}"><span class="mono">${esc(x.t.id)}</span> ${esc(x.t.subject)} <span class="lozenge" data-s="${st.status}">${STATUS[st.status]}</span></button>`; }).join("")
+      + (past.length > 3 ? `<span class="note">and ${past.length - 3} more</span>` : "") : `<span class="note">First request from this customer.</span>`}
+      ${rated.length ? `<span class="note">Past ratings: ${rated.map(x => esc(CSAT[x.score] || x.score)).join(", ")}</span>` : ""}</div>`}</div>`;
+}
+const ratingHTML = c => `<div class="rating"><span class="eyebrow">Customer rating</span><span class="csat-b" data-s="${esc(c.score)}">${esc(CSAT[c.score] || c.score)}</span>${c.note ? `<span class="note">“${esc(c.note)}”</span>` : ""}</div>`;
+
+/* ---------- collision warning: who else is on this ticket ----------
+   Help desks warn when a teammate is already viewing or replying, so a customer never gets two answers.
+   Here the other agents are this visitor's other tabs (BroadcastChannel), plus one demo teammate, Sam,
+   who is partway through a reply to a sample refund ticket. */
+const TAB_ID = Math.random().toString(36).slice(2, 10);
+const presence = {};                       // ticket id -> {tab id -> {typing, at}}
+let pchan = null, myTyping = false, typingTimer = 0, presFor;
+try { pchan = new BroadcastChannel("pharos-presence"); } catch {}
+const SAM = (() => { const r = D.sets.sample.results.find(x => x.category === "refund"); return r ? D.sets.sample.tickets.find(t => t.id === r.ticket_id) : null; })();
+const onTicket = () => !$("#triage").hidden && !document.hidden && curSet !== "own" ? curId : null;
+function beat(){ try { pchan?.postMessage({tab: TAB_ID, id: onTicket(), typing: myTyping && !!onTicket()}); } catch {} }
+function setTyping(v){
+  clearTimeout(typingTimer);
+  if (v) typingTimer = setTimeout(() => setTyping(false), 10000);
+  if (myTyping !== v){ myTyping = v; beat(); }
+}
+function watchers(id){
+  if (!id) return [];
+  const out = [], now = Date.now();
+  for (const p of Object.values(presence[id] || {})) if (now - p.at < 9000) out.push({name:"Another agent (your other tab)", short:"Another agent", typing:p.typing});
+  if (SAM && id === SAM.id && !isHandled(SAM)) out.push({name:"Sam from Billing", short:"Sam", typing:true, demo:true});
+  return out.sort((a, b) => b.typing - a.typing);
+}
+function paintPresence(){
+  const box = $("#presence");
+  if (box){
+    const w = watchers(curSet === "own" ? null : curId);
+    box.hidden = !w.length; box.classList.toggle("typing", w.some(x => x.typing));
+    box.innerHTML = w.map(x => x.typing
+      ? `<b>${esc(x.name)}</b> is replying to this ticket right now${x.demo ? ' <span class="tag">demo teammate</span>' : ""}. Check with them before you send, so the customer doesn't get two answers.`
+      : `<b>${esc(x.name)}</b> is viewing this ticket too.`).join("<br>");
+  }
+  document.querySelectorAll("#queue .qitem").forEach(q => {
+    const w = watchers(q.dataset.id), tag = q.querySelector(".watch"); if (!tag) return;
+    tag.hidden = !w.length; tag.textContent = w.length ? `${w[0].short} ${w[0].typing ? "replying" : "viewing"}` : "";
+  });
+}
+if (pchan){
+  pchan.addEventListener("message", e => {
+    const m = e.data || {}; if (!m.tab || m.tab === TAB_ID) return;
+    if (m.hello){ beat(); return; }
+    for (const id in presence) delete presence[id][m.tab];
+    if (m.id) (presence[m.id] ||= {})[m.tab] = {typing: !!m.typing, at: Date.now()};
+    paintPresence();
+  });
+  pchan.postMessage({tab: TAB_ID, hello: true});
+  setInterval(() => { beat(); paintPresence(); }, 3000);
+  addEventListener("visibilitychange", beat);
+  addEventListener("pagehide", () => { try { pchan.postMessage({tab: TAB_ID, id: null}); } catch {} });
+}
+
 function renderQueue(){
   const liveOpen = Desk.data.requests.filter(t => !isHandled(t)).length;
   const lb = document.querySelector('#set-seg [data-set="live"]');
@@ -1463,18 +1649,19 @@ function renderQueue(){
     `<span class="chip">${sum.ready_to_send} ready</span><span class="chip">${sum.needs_human} need a person</span>`;
   const n = rows.length, k = rows.filter(x=>isHandled(x.t)).length;
   rows.sort((a,b) => isHandled(a.t) - isHandled(b.t));
+  const shown = rows.filter(x => inView(curView, x.t));
   const live = curSet === "live";
   const tools = live ? `<div class="qtools"><button class="btn" type="button" id="sim-email">Simulate incoming email</button><a class="linkbtn" href="portal/#new" target="_blank" rel="noopener">Raise one as a customer ↗</a>${inbox.key ? `<span class="inbox-on" title="Emails from approved senders arrive here within about 30 seconds.">Real inbox connected${inbox.address ? ` · ${esc(inbox.address)}` : ""}</span>` : ""}</div>` : "";
   if (live && !n){
     $("#queue").innerHTML = tools + `<div class="qempty"><h3>No live requests yet</h3><p>Requests arrive here two ways: a customer raises one in the <a href="portal/#new" target="_blank" rel="noopener">help portal</a>, or an email comes in to support@pharos.example. Try either one.</p><p class="note">Saved only in this browser, so each visitor gets their own sandbox.</p></div>`;
     bindQueueTools(); return;
   }
-  $("#queue").innerHTML = tools + `<div class="qprog"><span><b>${k} of ${n}</b> handled${k && k<n ? " · next up is at the top" : ""}</span><div class="bar"><i style="width:${n?Math.round(k/n*100):0}%"></i></div></div>` +
-    rows.map(({t,r})=>{ const st = Desk.stateOf(t), done = isHandled(t), sla = live ? slaState(t, r) : null;
+  $("#queue").innerHTML = tools + `<div class="qprog"><span><b>${k} of ${n}</b> handled${k && k<n ? " · next up is at the top" : ""}</span><div class="bar"><i style="width:${n?Math.round(k/n*100):0}%"></i></div>${viewsHTML(rows)}</div>` +
+    (shown.length ? "" : `<p class="qnone">Nothing in this view.</p>`) + shown.map(({t,r})=>{ const st = Desk.stateOf(t), done = isHandled(t), sla = live ? slaState(t, r) : null;
       return `<button class="qitem${done?" done":""}" data-id="${t.id}" data-p="${r.priority}" aria-current="${t.id===curId}">
-      <span class="row"><span class="pill p-${r.priority}">${r.priority}</span>${catChip(r.category)}${r.churn_risk?'<span class="flag">churn risk</span>':""}${live || st.status!=="open" ? `<span class="lozenge" data-s="${st.status}">${STATUS[st.status]}</span>` : ""}</span>
+      <span class="row"><span class="pill p-${r.priority}">${r.priority}</span>${catChip(r.category)}${r.churn_risk?'<span class="flag">churn risk</span>':""}${live || st.status!=="open" ? `<span class="lozenge" data-s="${st.status}">${STATUS[st.status]}</span>` : ""}<span class="watch" hidden></span></span>
       <span class="subj">${esc(t.subject)}</span><span class="who"><span class="mono">${t.id}</span> · ${esc(t.customer.business || t.customer.name)}${live ? ` · via ${esc(t.channel)} · ${ago(t.created_at)}` : ""}${sla && !done ? ` · <span class="sla ${sla.cls}">${sla.text}</span>` : ""}</span></button>`; }).join("");
-  bindQueueTools();
+  bindQueueTools(); paintPresence();
 }
 function bindQueueTools(){
   const b = $("#sim-email"); if (!b) return;
@@ -1522,7 +1709,7 @@ function composerHTML(t, r, st){
     <label class="sr-only" for="cmp">${d.mode==="reply"?"Reply to customer":"Internal note"}</label>
     <textarea id="cmp" rows="${d.mode==="reply"?11:4}" placeholder="${d.mode==="reply"?"Write a reply the customer will see":"Only agents see internal notes"}">${esc(d.mode==="reply"?d.reply:d.note)}</textarea>
     <div class="draft-h">
-      ${d.mode==="reply" ? `<button class="btn primary" data-send>Send reply</button>` : `<button class="btn primary" data-note>Save note</button>`}
+      ${d.mode==="reply" ? `<button class="btn primary" data-send>Send reply</button><button class="btn" data-send data-resolve>Send and resolve</button>` : `<button class="btn primary" data-note>Save note</button>`}
       <span class="engine">${d.mode==="reply" ? "Drafted by " + esc(r.engine==="rules"?"the offline rules engine":r.engine) : ""}</span>
       ${d.mode==="reply" ? `<span class="draft-actions">
         <button class="btn" data-copy>Copy</button>
@@ -1539,10 +1726,12 @@ function sideHTML(t, r, st){
   const sla = slaState(t, r), row = (k, v) => `<div class="srow"><span class="eyebrow">${k}</span><span>${v}</span></div>`;
   const kbSeen = new Set(), kb = search(`${t.subject} ${t.body}`, 6).filter(h => h.score > 1.5 && !kbSeen.has(h.c.slug) && kbSeen.add(h.c.slug)).slice(0, 3);
   return `<aside class="issue-side" aria-label="Request details">
+    ${custHTML(t)}
     <label class="srow"><span class="eyebrow">Status</span>
       <select id="st-sel" ${curSet==="own"?"disabled":""}>${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${k===st.status?"selected":""}>${v}</option>`).join("")}</select></label>
     ${row("Assignee", st.assignee ? `<span class="avatar" aria-hidden="true">A</span>${esc(st.assignee)}` : `Unassigned ${curSet!=="own"?'<button class="linkbtn" data-assign>Assign to me</button>':""}`)}
     <div class="sla-box ${sla.cls}"><span class="eyebrow">Time to first response</span><b>${esc(sla.text)}</b><span class="note">${esc(sla.why)}</span></div>
+    ${routeHTML(t, r)}${st.csat ? ratingHTML(st.csat) : ""}
     ${row("Request type", esc(t.request_type || (t.channel==="chat"?"Chat":"Emailed request")))}
     ${row("Priority", `<span class="pill p-${r.priority}">${r.priority}</span>`)}
     ${row("Category", catChip(r.category))}
@@ -1559,6 +1748,8 @@ function sideHTML(t, r, st){
   </aside>`;
 }
 function renderDetail(){
+  if (presFor !== curId){ presFor = curId; myTyping = false; }
+  beat();
   let t, r;
   if (curSet === "own"){ t = ownTicket; r = ownResult; }
   else { t = setData().tickets.find(x=>x.id===curId); r = t && resultFor(curId); }
@@ -1579,6 +1770,7 @@ function renderDetail(){
       ${curSet !== "own" ? `<button type="button" class="linkbtn back-q" data-backq>← Back to the queue</button>` : ""}
       <div class="d-head"><span class="eyebrow">${esc(t.id)} · via ${esc(t.channel)} · ${t.customer.plan==="None" || !t.customer.plan ? "not a customer" : esc(t.customer.plan) + " plan"}</span>
         <h2>${esc(t.subject)}</h2>${curSet === "live" && t.channel === "portal" ? `<a class="linkbtn view-cust" href="portal/#request/${esc(t.id)}" target="_blank" rel="noopener">View as customer ↗</a>` : ""}<span class="who">${esc(t.customer.name)}${t.customer.business ? ", " + esc(t.customer.business) : ""}${t.customer.email ? ` · <span class="mono">${esc(t.customer.email)}</span>` : ""}</span></div>
+      <div class="presence" id="presence" role="status" hidden></div>
       ${timelineHTML(t, st)}
       ${r.summary && r.summary !== t.subject ? `<div><span class="eyebrow">Summary for the agent</span><div style="margin-top:4px">${esc(r.summary)}</div></div>` : ""}
       ${verdictHTML(r)}
@@ -1591,13 +1783,14 @@ function renderDetail(){
     </div>
     ${sideHTML(t, r, st)}
   </div>`;
-  bindDetail(t, r);
+  bindDetail(t, r); paintPresence();
 }
 function bindDetail(t, r){
   const q = s => $("#detail " + s), d = drafts[t.id];
   q("[data-backq]")?.addEventListener("click", () => { $("#queue").scrollIntoView({block: "start"}); $(`#queue .qitem[data-id="${t.id}"]`)?.focus(); });
   const ta = q("#cmp");
-  if (ta) ta.addEventListener("input", () => { d[d.mode === "reply" ? "reply" : "note"] = ta.value; });
+  if (ta) ta.addEventListener("input", () => { d[d.mode === "reply" ? "reply" : "note"] = ta.value; if (d.mode === "reply") setTyping(true); });
+  document.querySelectorAll("#detail [data-go]").forEach(b => b.addEventListener("click", () => goTicket(b.dataset.go, b.dataset.id)));
   document.querySelectorAll("#detail .ctabs [data-mode]").forEach(b => b.addEventListener("click", () => { d.mode = b.dataset.mode; renderDetail(); $("#cmp")?.focus(); }));
   const snapshot = () => JSON.stringify(Desk.data.state[t.id] || null);
   const restore = (id, snap) => Desk.update(m => { const v = JSON.parse(snap); if (v) m.state[id] = v; else delete m.state[id]; });
@@ -1606,16 +1799,19 @@ function bindDetail(t, r){
     curId = nextOpen(id); renderQueue(); renderDetail();
     toast(msg + (curId ? ` Next up: ${curId}.` : ""), {label:"Undo", run: () => { restore(id, snap); drafts[id] = prevDraft; curSet = set; curId = id; renderQueue(); renderDetail(); }});
   };
-  const send = q("[data-send]");
-  if (send) send.addEventListener("click", () => {
-    const text = (ta?.value || "").trim();
+  document.querySelectorAll("#detail [data-send]").forEach(send => send.addEventListener("click", () => {
+    const text = (ta?.value || "").trim(), resolve = send.hasAttribute("data-resolve");
     if (!text){ ta?.focus(); return; }
+    // Collision check: someone else is mid-reply, so ask once before sending a second answer.
+    const rival = watchers(t.id).find(w => w.typing);
+    if (rival && send.dataset.clash !== "1"){ send.dataset.clash = "1"; send.textContent = `${rival.short} is replying. Send anyway?`; return; }
     if (/\[[^\]]+\]/.test(text) && send.dataset.sure !== "1"){ send.dataset.sure = "1"; send.textContent = "Send with [brackets]?"; return; }
-    const snap = snapshot(), prev = {...d}, now = new Date().toISOString();
-    Desk.update(m => { const s = Desk.ensure(m, t); s.thread.push({who:"agent", name:"Alex", text, at:now}); s.first_response_at ||= now; s.status = "customer"; s.assignee = "Alex"; });
-    drafts[t.id] = {reply:"", note:"", mode:"reply"};
-    finish(`Reply sent to ${t.customer.name.split(" ")[0]}. Status: ${STATUS.customer}.`, snap, prev);
-  });
+    const snap = snapshot(), prev = {...d}, now = new Date().toISOString(), to = resolve ? "resolved" : "customer";
+    Desk.update(m => { const s = Desk.ensure(m, t); s.thread.push({who:"agent", name:"Alex", text, at:now}); s.first_response_at ||= now; s.status = to; s.assignee = "Alex";
+      if (resolve) s.thread.push({who:"system", text:"Resolved by Alex", at:now}); });
+    drafts[t.id] = {reply:"", note:"", mode:"reply"}; setTyping(false);
+    finish(`Reply sent to ${t.customer.name.split(" ")[0]}. Status: ${STATUS[to]}.`, snap, prev);
+  }));
   const note = q("[data-note]");
   if (note) note.addEventListener("click", () => {
     const text = (ta?.value || "").trim(); if (!text){ ta?.focus(); return; }
@@ -1685,6 +1881,7 @@ const narrow = matchMedia("(max-width: 860px)");
 $("#queue").addEventListener("click", e => { const b = e.target.closest(".qitem"); if (!b) return; curId = b.dataset.id; renderQueue(); renderDetail();
   if (narrow.matches) $("#detail").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"}); });
 document.querySelectorAll("#set-seg button").forEach(b => b.addEventListener("click", () => pickSet(b.dataset.set)));
+$("#queue").addEventListener("click", e => { const v = e.target.closest("[data-view]"); if (!v) return; curView = v.dataset.view; renderQueue(); $(`#queue [data-view="${curView}"]`)?.focus(); });
 // Requests raised in the portal (another tab) show up here live.
 addEventListener("storage", e => {
   if (e.key !== DESK_KEY) return;
@@ -1695,6 +1892,7 @@ addEventListener("storage", e => {
     if (curSet === "live"){ if (!curId) curId = nextOpen(null); if (document.activeElement?.id !== "cmp") renderDetail(); }
   }
   renderQueue();
+  if (!$("#reports").hidden) renderReports();
 });
 setInterval(() => { if (curSet === "live" && !document.hidden) renderQueue(); }, 60000);
 
@@ -1820,6 +2018,107 @@ renderMacros();
   $("#acc-chart").addEventListener("mouseleave", () => { tip.hidden = true; });
 })();
 
+/* ---------- keyboard shortcuts for the agent desk ---------- */
+(function(){
+  const box = $("#keys"), mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  const KEYS = [["J","Next ticket in the list"],["K","Previous ticket"],["R","Reply to the customer"],["N","Add an internal note"],
+    ["A","Assign to me"],["E","Resolve the ticket"],["?","Show or hide this list"],[mac ? "⌘ K" : "Ctrl K","Search or jump to anything"]];
+  $("#keys-list").innerHTML = KEYS.map(([k, v]) => `<dt><kbd>${esc(k)}</kbd></dt><dd>${esc(v)}</dd>`).join("");
+  let back = null;
+  const open = () => { back = document.activeElement; box.hidden = false; $("#keys-close").focus(); };
+  const close = () => { box.hidden = true; back?.focus?.(); };
+  $("#keys-open").addEventListener("click", open);
+  $("#keys-close").addEventListener("click", close);
+  box.addEventListener("click", e => { if (e.target === box) close(); });
+  function move(dir){
+    const items = [...document.querySelectorAll("#queue .qitem")]; if (!items.length) return;
+    const i = items.findIndex(b => b.dataset.id === curId);
+    curId = items[i < 0 ? 0 : Math.min(items.length - 1, Math.max(0, i + dir))].dataset.id;
+    renderQueue(); renderDetail();
+    $(`#queue .qitem[data-id="${curId}"]`)?.scrollIntoView({block: "nearest"});
+  }
+  function resolveCurrent(t){
+    const id = t.id, set = curSet, snap = JSON.stringify(Desk.data.state[id] || null);
+    Desk.update(m => { const s = Desk.ensure(m, t); s.status = "resolved"; s.assignee ||= "Alex"; s.thread.push({who:"system", text:"Resolved by Alex", at:new Date().toISOString()}); });
+    curId = nextOpen(id); renderQueue(); renderDetail();
+    toast(`${id} resolved.${curId ? ` Next up: ${curId}.` : ""}`, {label:"Undo", run: () => {
+      Desk.update(m => { const v = JSON.parse(snap); if (v) m.state[id] = v; else delete m.state[id]; }); goTicket(set, id); }});
+  }
+  document.addEventListener("keydown", e => {
+    if (!box.hidden){ if (e.key === "Escape" || e.key === "?"){ e.preventDefault(); close(); } return; }
+    if (e.ctrlKey || e.metaKey || e.altKey || !$("#kbar").hidden || $("#triage").hidden) return;
+    if (e.target.closest?.("input, textarea, select, [contenteditable]")) return;
+    if (e.key === "?"){ e.preventDefault(); open(); return; }
+    const k = e.key.toLowerCase(), t = curSet !== "own" && curId ? setData().tickets.find(x => x.id === curId) : null;
+    if (k === "j" || k === "k"){ if (curSet === "own") return; e.preventDefault(); move(k === "j" ? 1 : -1); }
+    else if ((k === "r" || k === "n") && t && drafts[t.id]){ e.preventDefault(); drafts[t.id].mode = k === "r" ? "reply" : "note"; renderDetail(); $("#cmp")?.focus(); }
+    else if (k === "a" && t){ e.preventDefault(); $("#detail [data-assign]")?.click(); }
+    else if (k === "e" && t && !["resolved","closed"].includes(Desk.stateOf(t).status)){ e.preventDefault(); resolveCurrent(t); }
+  });
+})();
+
+/* ---------- reports ---------- */
+let repSrc = null;
+function median(a){ if (!a.length) return null; const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+function renderReports(){
+  if (!repSrc) repSrc = Desk.data.requests.length ? "live" : "demo";
+  document.querySelectorAll("#rep-seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.src === repSrc));
+  let tickets, results, kpis, note;
+  if (repSrc === "live"){
+    ({tickets, results} = liveSet());
+    const sts = tickets.map(t => Desk.stateOf(t)), wait = (t, st) => new Date(st.first_response_at) - new Date(t.created_at);
+    const answered = tickets.map((t, i) => [t, sts[i], results[i]]).filter(([, st]) => st.first_response_at);
+    const met = answered.filter(([t, st, r]) => wait(t, st) <= slaTarget(t, r).hours * 3600e3).length;
+    const med = median(answered.map(([t, st]) => wait(t, st)));
+    const rated = sts.filter(x => x.csat), great = rated.filter(x => x.csat.score === "great").length;
+    kpis = [
+      ["Requests", tickets.length, `${sts.filter(x => !HANDLED.has(x.status)).length} waiting on the team`],
+      ["First reply on time", answered.length ? Math.round(met / answered.length * 100) + "%" : "—", answered.length ? `${met} of ${answered.length} inside the SLA target` : "Reply to a request to start this"],
+      ["Median first reply", med === null ? "—" : med < 60000 ? "Under 1m" : fmtDur(med), med === null ? "No replies yet" : "from request to first answer"],
+      ["Satisfaction", rated.length ? Math.round(great / rated.length * 100) + "%" : "—", rated.length ? `${great} of ${rated.length} rated Great` : "Resolve a request, then rate it in the help portal"],
+      ["Solved by articles", Desk.data.deflected || 0, "portal questions answered without a ticket"],
+    ];
+    note = tickets.length ? "From the live requests in this browser." : "No live requests yet. Raise one in the help portal or simulate an email on the Agent desk.";
+  } else {
+    tickets = [...D.sets.sample.tickets, ...D.sets.unseen.tickets];
+    results = [...D.sets.sample.results, ...D.sets.unseen.results];
+    const ready = results.filter(r => !r.needs_human && r.category !== "spam").length;
+    kpis = [
+      ["Tickets", tickets.length, "sample and unseen sets"],
+      ["Ready to send", Math.round(ready / results.length * 100) + "%", `${ready} drafts need only a quick read`],
+      ["Need a person", results.filter(r => r.needs_human).length, "refunds, outages, security, unsure calls"],
+      ["Churn risk", results.filter(r => r.churn_risk).length, "flagged for Customer Success"],
+      ["Urgent", results.filter(r => r.priority === "urgent").length, "outages and security reports"],
+    ];
+    note = "How the offline rules engine triaged the 56 demo tickets.";
+  }
+  $("#rep-note").textContent = note;
+  $("#rep-kpis").innerHTML = kpis.map(([k, v, sub]) => `<div class="kpi"><span class="eyebrow">${esc(k)}</span><b>${esc(v)}</b><span class="note">${esc(sub)}</span></div>`).join("");
+  const count = key => { const o = {}; results.forEach((r, i) => { const k = key(r, tickets[i]); o[k] = (o[k] || 0) + 1; }); return o; };
+  const sorted = o => Object.entries(o).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const groups = [
+    ["By category", sorted(count(r => r.category)), c => capFirst(catLabel(c))],
+    ["By team", sorted(count((r, t) => routeFor(t, r).team)), x => x],
+    ["By priority", PR.slice().reverse().map(p => [p, results.filter(r => r.priority === p).length]), capFirst],
+  ];
+  $("#rep-charts").innerHTML = groups.map(([title, rows, label]) => { const max = Math.max(1, ...rows.map(r => r[1]));
+    return `<div class="rep-chart"><h4>${esc(title)}</h4>${results.length ? rows.map(([k, v]) =>
+      `<div class="rep-row" data-tip="${esc(label(k))}: ${v} ticket${v === 1 ? "" : "s"} (${Math.round(v / results.length * 100)}%)"><span>${esc(label(k))}</span><span class="rep-track">${v ? `<i style="width:${v / max * 100}%"></i>` : ""}</span><b>${v}</b></div>`).join("")
+      : '<p class="note">Nothing yet.</p>'}</div>`; }).join("");
+  $("#rep-table").innerHTML = `<thead><tr><th>Group</th><th>Value</th><th>Tickets</th><th>Share</th></tr></thead><tbody>${groups.map(([title, rows, label]) =>
+    rows.map(([k, v]) => `<tr><td>${esc(title.replace("By ", ""))}</td><td>${esc(label(k))}</td><td>${v}</td><td>${results.length ? Math.round(v / results.length * 100) : 0}%</td></tr>`).join("")).join("")}</tbody>`;
+}
+document.querySelectorAll("#rep-seg button").forEach(b => b.addEventListener("click", () => { repSrc = b.dataset.src; renderReports(); }));
+(function(){
+  const tip = document.createElement("div"); tip.className = "acc-tip"; tip.hidden = true; document.body.appendChild(tip);
+  $("#rep-charts").addEventListener("mousemove", e => { const row = e.target.closest(".rep-row");
+    if (!row){ tip.hidden = true; return; } tip.textContent = row.dataset.tip; tip.hidden = false;
+    tip.style.left = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = (e.clientY + 14) + "px"; });
+  $("#rep-charts").addEventListener("mouseleave", () => { tip.hidden = true; });
+})();
+window.onTabShown = id => { beat(); if (id === "reports") renderReports(); };
+if (!$("#reports").hidden) renderReports();
+
 /* ---------- command palette (Ctrl/Cmd + K) ---------- */
 (function(){
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
@@ -1827,7 +2126,7 @@ renderMacros();
   const kbar = $("#kbar"), input = $("#kbar-q"), list = $("#kbar-list");
   let items = [], active = 0, lastFocus = null;
   const recent = [];
-  const tabNames = {chat:"Help chat", triage:"Agent desk", macros:"Macro library", how:"How it works"};
+  const tabNames = {chat:"Help chat", triage:"Agent desk", reports:"Reports", macros:"Macro library", how:"How it works"};
   function openTicket(set, id){
     curSet = set; document.querySelectorAll("#set-seg button").forEach(x => x.setAttribute("aria-pressed", x.dataset.set === set));
     curId = id; showTab("triage"); renderQueue(); renderDetail();

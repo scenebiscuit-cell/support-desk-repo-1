@@ -71,6 +71,10 @@ The safety net was added *after* both engines missed the same two security repor
 
 ![Accuracy chart](screenshots/accuracy.png)
 
+The **Reports** tab shows the same kind of numbers for the desk itself: first replies inside the SLA target, satisfaction from portal ratings, questions solved by articles, and volume by category, team and priority.
+
+![The Reports tab](screenshots/reports.png)
+
 **What the misses taught me.**
 - **The AI reads intent the rules can't.** It recognized "Billed for wrong plan" and "Charged for 14 seats, we only have 9" as refund requests, and knew that reusing a board *named* "Refund Requests" is a setup question, not a refund.
 - **It isn't strictly better.** It turned "Everything is read-only" (an expired card) into an outage, a ticket the rules got right.
@@ -243,7 +247,7 @@ portal/template.html → portal/index.html (public help portal: Ask the Keeper, 
 shared/desk-store.js     the shared request store, inlined into both pages by build_demo.py
 DESIGN.md, PRODUCT.md     design system and product notes
 assets/                   favicon and home-screen icons (lighthouse)
-screenshots/              images used in this README (hero.png is also the link-preview image)
+screenshots/              images used in this README; card.png is the link-preview card
 tests/                   parity, Worker voice, and end-to-end desk tests
 worker/                  Cloudflare Worker for free live AI: worker.template.js → worker.js, wrangler.toml, README.md
 .github/workflows/        deploys the Worker when worker/ changes
